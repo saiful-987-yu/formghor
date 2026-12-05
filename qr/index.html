@@ -66,42 +66,67 @@
 </div>
 <div class="qp-panel" id="qp-make">
 <div class="qp-types" role="group">
-<button class="qp-chip is-on" type="button" data-type="text" aria-pressed="true" data-i18n-label="qrp.t.text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-i18n="qrp.t.text">লেখা / লিংক</span></button>
-<button class="qp-chip" type="button" data-type="wifi" aria-pressed="false" data-i18n-label="qrp.t.wifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg><span data-i18n="qrp.t.wifi">WiFi</span></button>
-<button class="qp-chip" type="button" data-type="contact" aria-pressed="false" data-i18n-label="qrp.t.contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg><span data-i18n="qrp.t.contact">কন্টাক্ট কার্ড</span></button>
-<button class="qp-chip" type="button" data-type="phone" aria-pressed="false" data-i18n-label="qrp.t.phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-i18n="qrp.t.phone">ফোন</span></button>
-<button class="qp-chip" type="button" data-type="email" aria-pressed="false" data-i18n-label="qrp.t.email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="qrp.t.email">ইমেইল</span></button>
+<button class="qp-chip is-on" type="button" data-type="text" aria-pressed="true" data-i18n-label="qrp.t.text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg><span data-i18n="qrp.t.text">টেক্সট</span></button>
+<button class="qp-chip" type="button" data-type="url" aria-pressed="false" data-i18n-label="qrp.t.url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-i18n="qrp.t.url">ওয়েবসাইট</span></button>
+<button class="qp-chip" type="button" data-type="phone" aria-pressed="false" data-i18n-label="qrp.t.phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-i18n="qrp.t.phone">কল</span></button>
+<button class="qp-chip" type="button" data-type="sms" aria-pressed="false" data-i18n-label="qrp.t.sms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg><span data-i18n="qrp.t.sms">এসএমএস</span></button>
 <button class="qp-chip" type="button" data-type="wa" aria-pressed="false" data-i18n-label="qrp.t.wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 1 8.3 18.6L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/><path d="M9.2 8.8c0 3 2.2 5.2 5.2 5.2l.9-1.4-1.9-1-.8.7a3.6 3.6 0 0 1-1.7-1.7l.7-.8-1-1.9z"/></svg><span data-i18n="qrp.t.wa">WhatsApp</span></button>
+<button class="qp-chip" type="button" data-type="msn" aria-pressed="false" data-i18n-label="qrp.t.msn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11.2c0 2.6 1.3 4.8 3.3 6.3V21l3-1.7c.9.3 1.8.4 2.7.4 5 0 9-3.6 9-8.2S17 3 12 3z"/><path d="M7 13l3.5-3.5 2.5 2 3.5-3.5"/></svg><span data-i18n="qrp.t.msn">মেসেঞ্জার</span></button>
+<button class="qp-chip" type="button" data-type="email" aria-pressed="false" data-i18n-label="qrp.t.email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="qrp.t.email">ইমেইল</span></button>
+<button class="qp-chip" type="button" data-type="wifi" aria-pressed="false" data-i18n-label="qrp.t.wifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg><span data-i18n="qrp.t.wifi">WiFi</span></button>
+<button class="qp-chip" type="button" data-type="contact" aria-pressed="false" data-i18n-label="qrp.t.contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg><span data-i18n="qrp.t.contact">কন্টাক্ট</span></button>
+<button class="qp-chip" type="button" data-type="barcode" aria-pressed="false" data-i18n-label="qrp.t.barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M7 5v14M10.5 5v14M14 5v14M17 5v14M20 5v14"/></svg><span data-i18n="qrp.t.barcode">বারকোড</span></button>
+<button class="qp-chip" type="button" data-type="group" aria-pressed="false" data-i18n-label="qrp.t.group"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span data-i18n="qrp.t.group">গ্রুপ QR</span></button>
 </div>
 <div class="qp-grid">
 <div class="qp-form" id="qp-form">
 <div class="qp-fields" data-type="text">
 <label class="qp-field"><span class="qp-label" data-i18n="qrp.f.text">লেখা বা লিংক</span><textarea id="qp-text" rows="5" data-ph="qrp.ph.text"></textarea></label>
 </div>
+<div class="qp-fields" data-type="url" hidden>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.link">ওয়েবসাইট বা লিংক</span><input id="qp-url" type="text" inputmode="url" autocapitalize="none" autocomplete="off" data-ph="qrp.ph.link"></label>
+</div>
 <div class="qp-fields" data-type="wifi" hidden>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.ssid">WiFi-এর নাম</span><input id="qp-ssid" type="text" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.pass">পাসওয়ার্ড</span><input id="qp-pass" type="text" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.sec">নিরাপত্তার ধরন</span><select id="qp-sec"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass" data-i18n="qrp.f.open">পাসওয়ার্ড নেই</option></select></label>
-<label class="qp-check"><input id="qp-hidden" type="checkbox"><span data-i18n="qrp.f.hidden">লুকানো নেটওয়ার্ক</span></label>
+<div class="qp-field"><label class="qp-label" for="qp-ssid" data-i18n="qrp.f.ssid">WiFi-এর নাম</label><div class="qp-row"><input id="qp-ssid" type="text" autocomplete="off" data-ph="qrp.ph.ssid"><label class="qp-tick" data-i18n-label="qrp.f.hidden"><input id="qp-hidden" type="checkbox"><span data-i18n="qrp.f.hiddenShort">লুকানো</span></label></div></div>
+<div class="qp-two">
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.pass">পাসওয়ার্ড</span><input id="qp-pass" type="text" autocomplete="off" data-ph="qrp.ph.pass"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.sec">নিরাপত্তার ধরন</span><select id="qp-sec"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass" data-i18n="qrp.f.open">নেই</option></select></label>
+</div>
 </div>
 <div class="qp-fields" data-type="contact" hidden>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.name">নাম</span><input id="qp-cname" type="text" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.phone">ফোন নাম্বার</span><input id="qp-cphone" type="tel" inputmode="tel" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.email">ইমেইল</span><input id="qp-cemail" type="email" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.org">প্রতিষ্ঠান</span><input id="qp-corg" type="text" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.url">ওয়েবসাইট</span><input id="qp-curl" type="url" autocomplete="off"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.name">নাম</span><input id="qp-cname" type="text" autocomplete="off" data-ph="qrp.ph.cname"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.phone">ফোন নাম্বার</span><input id="qp-cphone" type="tel" inputmode="tel" autocomplete="off" data-ph="qrp.ph.phone"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.email">ইমেইল</span><input id="qp-cemail" type="email" autocomplete="off" data-ph="qrp.ph.email"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.org">প্রতিষ্ঠান</span><input id="qp-corg" type="text" autocomplete="off" data-ph="qrp.ph.corg"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.url">ওয়েবসাইট</span><input id="qp-curl" type="url" autocomplete="off" data-ph="qrp.ph.curl"></label>
 </div>
 <div class="qp-fields" data-type="phone" hidden>
 <label class="qp-field"><span class="qp-label" data-i18n="qrp.f.phone">ফোন নাম্বার</span><input id="qp-phone" type="tel" inputmode="tel" autocomplete="off" data-ph="qrp.ph.phone"></label>
 </div>
+<div class="qp-fields" data-type="sms" hidden>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.phone">ফোন নাম্বার</span><input id="qp-smsnum" type="tel" inputmode="tel" autocomplete="off" data-ph="qrp.ph.phone"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.wamsg">বার্তা (ঐচ্ছিক)</span><textarea id="qp-smsmsg" rows="3" data-ph="qrp.ph.smsmsg"></textarea></label>
+</div>
 <div class="qp-fields" data-type="email" hidden>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.email">ইমেইল</span><input id="qp-email" type="email" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.esub">বিষয় (ঐচ্ছিক)</span><input id="qp-esub" type="text" autocomplete="off"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.ebody">বার্তা (ঐচ্ছিক)</span><textarea id="qp-ebody" rows="3"></textarea></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.email">ইমেইল</span><input id="qp-email" type="email" autocomplete="off" data-ph="qrp.ph.email"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.esub">বিষয় (ঐচ্ছিক)</span><input id="qp-esub" type="text" autocomplete="off" data-ph="qrp.ph.esub"></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.ebody">বার্তা (ঐচ্ছিক)</span><textarea id="qp-ebody" rows="3" data-ph="qrp.ph.ebody"></textarea></label>
 </div>
 <div class="qp-fields" data-type="wa" hidden>
 <label class="qp-field"><span class="qp-label" data-i18n="qrp.f.wanum">নাম্বার (দেশের কোডসহ)</span><input id="qp-wanum" type="tel" inputmode="tel" autocomplete="off" data-ph="qrp.ph.wa"></label>
-<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.wamsg">বার্তা (ঐচ্ছিক)</span><textarea id="qp-wamsg" rows="3"></textarea></label>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.wamsg">বার্তা (ঐচ্ছিক)</span><textarea id="qp-wamsg" rows="3" data-ph="qrp.ph.wamsg"></textarea></label>
+</div>
+<div class="qp-fields" data-type="msn" hidden>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.msn">মেসেঞ্জার ইউজারনেম বা লিংক</span><input id="qp-msn" type="text" autocapitalize="none" autocomplete="off" data-ph="qrp.ph.msn"></label>
+</div>
+<div class="qp-fields" data-type="barcode" hidden>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.f.bar">বারকোডের লেখা</span><input id="qp-barcode" type="text" maxlength="80" autocapitalize="none" autocomplete="off" data-ph="qrp.ph.bar"></label>
+</div>
+<div class="qp-fields" data-type="group" hidden>
+<div class="qp-gitem"><span class="qp-label" data-i18n="qrp.g.1">QR 1</span><input id="qp-g1" type="text" autocomplete="off" data-ph="qrp.ph.gtext"><input id="qp-n1" type="text" maxlength="24" autocomplete="off" data-ph="qrp.ph.gname"></div>
+<div class="qp-gitem"><span class="qp-label" data-i18n="qrp.g.2">QR 2</span><input id="qp-g2" type="text" autocomplete="off" data-ph="qrp.ph.gtext"><input id="qp-n2" type="text" maxlength="24" autocomplete="off" data-ph="qrp.ph.gname"></div>
+<div class="qp-gitem"><span class="qp-label" data-i18n="qrp.g.3">QR 3</span><input id="qp-g3" type="text" autocomplete="off" data-ph="qrp.ph.gtext"><input id="qp-n3" type="text" maxlength="24" autocomplete="off" data-ph="qrp.ph.gname"></div>
+<div class="qp-gitem"><span class="qp-label" data-i18n="qrp.g.4">QR 4</span><input id="qp-g4" type="text" autocomplete="off" data-ph="qrp.ph.gtext"><input id="qp-n4" type="text" maxlength="24" autocomplete="off" data-ph="qrp.ph.gname"></div>
 </div>
 </div>
 <div class="qp-out">
