@@ -14,8 +14,12 @@ function showFetch(text) {
 hideFetch();
 fetchBox = el('div', 'g-fetch');
 fetchBox.setAttribute('role', 'status');
-fetchBox.appendChild(el('span', 'g-fetch-t', text));
-fetchBox.appendChild(el('i', 'g-fetch-bar'));
+fetchBox.appendChild(el('span', 'g-sr', text));
+fetchBox.appendChild(el('i', 'g-sk g-fetch-dot'));
+var fetchLines = el('span', 'g-fetch-lines');
+fetchLines.appendChild(el('i', 'g-sk g-fetch-line'));
+fetchLines.appendChild(el('i', 'g-sk g-fetch-line g-fetch-line--s'));
+fetchBox.appendChild(fetchLines);
 document.body.appendChild(fetchBox);
 }
 function hideFetch() {

@@ -289,7 +289,8 @@ var tile = el('span', 'g-pcard-tile');
 tile.style.setProperty('--pc', /^#[0-9a-f]{6}$/i.test(meta.c) ? meta.c : '#6b7280');
 var frame = el('span', 'g-pcard-frame');
 frame.style.aspectRatio = meta.w + ' / ' + meta.h;
-frame.appendChild(el('span', 'g-pcard-ph'));
+var ph = el('span', meta.none ? 'g-pcard-ph' : 'g-pcard-ph is-wait');
+frame.appendChild(ph);
 if (!meta.none) {
 var img = el('img', 'g-pcard-img');
 img.alt = '';
@@ -302,6 +303,7 @@ card.classList.add('is-ready');
 });
 img.addEventListener('error', function () {
 img.remove();
+ph.classList.remove('is-wait');
 });
 img.src = root + 'assets/previews/' + form.slug + '.webp';
 frame.appendChild(img);

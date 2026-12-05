@@ -456,10 +456,13 @@ btn.lastChild.textContent = text;
 return btn;
 }
 function loadBar() {
-var bar = el('i', 'g-lnk-bar');
-bar.setAttribute('role', 'progressbar');
-bar.setAttribute('aria-busy', 'true');
-return bar;
+var box = el('div', 'g-lnk-sk');
+box.setAttribute('role', 'progressbar');
+box.setAttribute('aria-busy', 'true');
+box.appendChild(el('i', 'g-sk g-sk-field'));
+box.appendChild(el('i', 'g-sk g-sk-text'));
+box.appendChild(el('i', 'g-sk g-sk-btn'));
+return box;
 }
 function shareUrl(slug, code) {
 var root = window.location.pathname.replace(/(forms\/[^\/]+\/|saved\/|favorites\/|profile\/)?(index\.html)?$/, '');
@@ -587,7 +590,7 @@ function setBusy(on) {
 busy = on;
 pass.disabled = on;
 make.disabled = on;
-var old = body.querySelector('.g-lnk-bar');
+var old = body.querySelector('.g-lnk-sk');
 if (old) {
 old.parentNode.removeChild(old);
 }
@@ -628,13 +631,14 @@ row.appendChild(make);
 body.appendChild(row);
 pass.focus();
 }
-var status = el('p', 'g-modal-text', G.t('lnk.loading'));
+var status = el('p', 'g-modal-text g-sr', G.t('lnk.loading'));
 body.appendChild(status);
 body.appendChild(loadBar());
 G.sync.post({ action: 'listShares', token: session.token }).then(function (res) {
 if (!res || !res.ok || !Array.isArray(res.shares)) {
+status.className = 'g-modal-text';
 status.textContent = shareError(res && res.error);
-var spin = body.querySelector('.g-lnk-bar');
+var spin = body.querySelector('.g-lnk-sk');
 if (spin) {
 spin.parentNode.removeChild(spin);
 }

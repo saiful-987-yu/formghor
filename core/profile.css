@@ -146,12 +146,9 @@ display: inline-flex;
 flex: none;
 }
 .g-au-spin {
-width: 22px;
-height: 22px;
-border: 2.5px solid var(--g-line);
-border-top-color: var(--g-text);
+width: 24px;
+height: 24px;
 border-radius: 50%;
-animation: g-pp-spin .7s linear infinite;
 }
 .g-au-badge {
 display: inline-flex;
@@ -172,11 +169,6 @@ background: var(--g-ok);
 }
 .g-au-badge--bad {
 background: var(--g-bad);
-}
-@keyframes g-pp-spin {
-to {
-transform: rotate(360deg);
-}
 }
 .g-au-forgot {
 align-self: flex-start;
@@ -879,9 +871,6 @@ flex: 1 1 auto;
 }
 }
 @media (prefers-reduced-motion: reduce) {
-.g-au-spin {
-animation-duration: 1.6s;
-}
 .g-pp-ring-fg,
 .g-pp-toast,
 .g-pp-tile {

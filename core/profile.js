@@ -113,6 +113,7 @@ home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><pat
 forms: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
 fav: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20z"/></svg>',
 saved: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+qr: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 19v2"/></svg>',
 help: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>'
 };
 var BARS_SVG = '<svg class="g-menu-ic-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -178,6 +179,9 @@ grid.appendChild(favLink);
 var savedLink = menuItem('a', 'saved', 'menu.saved');
 savedLink.href = base + 'saved/index.html';
 grid.appendChild(savedLink);
+var qrLink = menuItem('a', 'qr', 'menu.qr');
+qrLink.href = base + 'qr/index.html';
+grid.appendChild(qrLink);
 var help = menuItem('button', 'help', 'menu.help');
 help.addEventListener('click', function () {
 closeMenu();

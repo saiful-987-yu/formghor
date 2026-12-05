@@ -340,7 +340,7 @@ return;
 ui.upState.textContent = '';
 ui.upField.setAttribute('data-state', state);
 if (state === 'busy') {
-ui.upState.appendChild(el('span', 'g-au-spin'));
+ui.upState.appendChild(el('span', 'g-sk g-au-spin'));
 } else if (state === 'ok') {
 var ok = el('span', 'g-au-badge g-au-badge--ok');
 ok.appendChild(icon('check'));
