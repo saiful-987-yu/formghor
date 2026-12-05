@@ -175,6 +175,25 @@ bits += ch;
 }
 return bits;
 }
+var lastFile = { name: '', n: 1 };
+function stamp() {
+var d = new Date();
+function two(n) {
+return ('0' + n).slice(-2);
+}
+return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + '-' + two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds());
+}
+function fileName(base, ext) {
+var name = base + '-' + stamp();
+if (name === lastFile.name) {
+lastFile.n++;
+name += '-' + lastFile.n;
+} else {
+lastFile.name = name;
+lastFile.n = 1;
+}
+return name + '.' + ext;
+}
 function save(blob, name) {
 var url = URL.createObjectURL(blob);
 var a = document.createElement('a');
@@ -203,7 +222,7 @@ ctx.fillRect((list[i][0] + BORDER) * scale, (list[i][1] + BORDER) * scale, list[
 }
 canvas.toBlob(function (blob) {
 if (blob) {
-save(blob, 'qr-code.png');
+save(blob, fileName('qr-code', 'png'));
 }
 }, 'image/png');
 }
@@ -244,7 +263,7 @@ for (var k = 0; k < offsets.length; k++) {
 pdf += ('0000000000' + offsets[k]).slice(-10) + ' 00000 n \n';
 }
 pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
-save(new Blob([pdf], { type: 'application/pdf' }), 'qr-code.pdf');
+save(new Blob([pdf], { type: 'application/pdf' }), fileName('qr-code', 'pdf'));
 }
 function barcodeDownload(text, bits) {
 var quiet = 10;
@@ -281,7 +300,7 @@ ctx.font = 'bold ' + font + 'px monospace';
 ctx.fillText(text, canvas.width / 2, barH + 36);
 canvas.toBlob(function (blob) {
 if (blob) {
-save(blob, 'barcode.png');
+save(blob, fileName('barcode', 'png'));
 }
 }, 'image/png');
 }

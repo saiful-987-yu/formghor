@@ -1,7 +1,8 @@
 .qp-tabs {
-display: inline-flex;
+display: flex;
+width: fit-content;
 gap: 4px;
-margin: 4px 0 20px;
+margin: 4px auto 20px;
 padding: 4px;
 border: 1px solid var(--g-line);
 border-radius: 999px;
@@ -24,26 +25,62 @@ color: var(--g-ink-text);
 }
 .qp-types {
 display: flex;
-flex-wrap: wrap;
+align-items: center;
+justify-content: center;
 gap: 8px;
 margin-bottom: 20px;
 }
 .qp-chip {
-min-height: 40px;
-padding: 0 16px;
+display: inline-flex;
+flex: 1 1 0;
+align-items: center;
+justify-content: center;
+gap: 6px;
+min-width: 0;
+max-width: 150px;
+min-height: 44px;
+padding: 0 6px;
 font: inherit;
-font-size: .92rem;
+font-size: .88rem;
 font-weight: 600;
+line-height: 1.25;
+white-space: nowrap;
 color: var(--g-text);
 background: var(--g-surface);
 border: 1px solid var(--g-line);
 border-radius: 999px;
 cursor: pointer;
 }
+.qp-chip svg {
+flex: none;
+width: 20px;
+height: 20px;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+.qp-chip span {
+display: none;
+}
 .qp-chip.is-on {
 background: var(--g-ink);
 color: var(--g-ink-text);
 border-color: var(--g-ink);
+}
+@media (min-width: 860px) {
+.qp-chip {
+max-width: 170px;
+padding: 0 12px;
+font-size: .85rem;
+}
+.qp-chip span {
+display: block;
+min-width: 0;
+overflow: hidden;
+text-overflow: ellipsis;
+}
 }
 .qp-grid {
 display: grid;
