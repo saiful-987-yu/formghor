@@ -481,6 +481,72 @@ setStatus(err && err.name === 'NotAllowedError' ? 'qrp.denied' : 'qrp.camFail');
 });
 });
 }
+function readImage(img) {
+var w0 = img.naturalWidth;
+var h0 = img.naturalHeight;
+if (!w0 || !h0) {
+return '';
+}
+var sizes = [1600, 1000, 640];
+var canvas = $('qp-canvas');
+var ctx = canvas.getContext('2d', { willReadFrequently: true });
+var last = 0;
+for (var i = 0; i < sizes.length; i++) {
+var ratio = Math.min(1, sizes[i] / Math.max(w0, h0));
+var w = Math.max(1, Math.round(w0 * ratio));
+var h = Math.max(1, Math.round(h0 * ratio));
+if (w === last) {
+continue;
+}
+last = w;
+canvas.width = w;
+canvas.height = h;
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, w, h);
+ctx.drawImage(img, 0, 0, w, h);
+var found = null;
+try {
+found = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' });
+} catch (e) {
+found = null;
+}
+if (found && found.data) {
+return found.data;
+}
+}
+return '';
+}
+function readFile(file) {
+if (!file) {
+return;
+}
+stopCamera();
+$('qp-result').hidden = true;
+setStatus('qrp.reading');
+loadLib(function (ok) {
+if (!ok) {
+setStatus('qrp.libFail');
+return;
+}
+var url = URL.createObjectURL(file);
+var img = new Image();
+img.onload = function () {
+URL.revokeObjectURL(url);
+var text = readImage(img);
+if (text) {
+setStatus('qrp.found');
+showResult(text);
+} else {
+setStatus('qrp.noQr');
+}
+};
+img.onerror = function () {
+URL.revokeObjectURL(url);
+setStatus('qrp.badImg');
+};
+img.src = url;
+});
+}
 function showTab(name) {
 var make = name === 'make';
 $('qp-make').hidden = !make;
@@ -557,6 +623,14 @@ $('qp-start').addEventListener('click', startCamera);
 $('qp-stop').addEventListener('click', function () {
 stopCamera();
 setStatus('');
+});
+$('qp-gallery').addEventListener('click', function () {
+$('qp-file').click();
+});
+$('qp-file').addEventListener('change', function (e) {
+var file = e.target.files && e.target.files[0];
+e.target.value = '';
+readFile(file);
 });
 $('qp-copy').addEventListener('click', function () {
 copyText($('qp-result-text').textContent);
