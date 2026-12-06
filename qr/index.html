@@ -79,7 +79,9 @@
 <button class="qp-chip" type="button" data-type="group" aria-pressed="false" data-i18n-label="qrp.t.group"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span data-i18n="qrp.t.group">গ্রুপ QR</span></button>
 </div>
 <div class="qp-grid">
-<div class="qp-form" id="qp-form">
+<section class="qp-card qp-card--in">
+<button class="qp-card-h" type="button" aria-expanded="true" aria-controls="qp-form"><span data-i18n="qrp.input">ইনপুট</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="qp-card-b qp-form" id="qp-form">
 <div class="qp-fields" data-type="text">
 <label class="qp-field"><span class="qp-label" data-i18n="qrp.f.text">লেখা বা লিংক</span><textarea id="qp-text" rows="5" data-ph="qrp.ph.text"></textarea></label>
 </div>
@@ -129,17 +131,27 @@
 <div class="qp-gitem"><span class="qp-label" data-i18n="qrp.g.4">QR 4</span><input id="qp-g4" type="text" autocomplete="off" data-ph="qrp.ph.gtext"><input id="qp-n4" type="text" maxlength="24" autocomplete="off" data-ph="qrp.ph.gname"></div>
 </div>
 </div>
+</section>
+<section class="qp-card qp-card--out">
 <div class="qp-out">
 <div class="qp-preview" id="qp-preview" aria-live="polite"></div>
-<div class="qp-actions">
-<button class="g-btn" id="qp-png" type="button" disabled data-i18n="qrp.png">PNG ছবি</button>
-<button class="g-btn" id="qp-pdf" type="button" disabled data-i18n="qrp.pdf">PDF</button>
-<button class="g-btn" id="qp-bar" type="button" disabled data-i18n="qrp.bar">বারকোড</button>
+<div class="qp-split" id="qp-split">
+<button class="qp-dl" id="qp-dl" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/></svg><span><span data-i18n="qrp.dl">ডাউনলোড</span> <b id="qp-dl-f">PNG</b></span></button>
+<button class="qp-dlm" id="qp-dlmore" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="qp-dlmenu" data-i18n-label="qrp.dlfmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="qp-dlmenu" id="qp-dlmenu" role="menu" hidden>
+<button class="qp-dli" type="button" role="menuitemradio" aria-checked="true" data-fmt="png"><span>PNG</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli" type="button" role="menuitemradio" aria-checked="false" data-fmt="jpg"><span>JPG</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli" type="button" role="menuitemradio" aria-checked="false" data-fmt="pdf"><span>PDF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli" type="button" role="menuitemradio" aria-checked="false" data-fmt="tp"><span>Transparent PNG</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli" type="button" role="menuitemradio" aria-checked="false" data-fmt="alt"><span id="qp-dli-alt">Barcode</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+</div>
 </div>
 <p class="qp-note" id="qp-note"></p>
 </div>
-<section class="qp-design" id="qp-design">
-<h2 class="qp-dh" data-i18n="qrp.design">ডিজাইন</h2>
+</section>
+<section class="qp-card qp-design" id="qp-design">
+<button class="qp-card-h" type="button" aria-expanded="true" aria-controls="qp-design-b"><span data-i18n="qrp.design">ডিজাইন</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="qp-card-b" id="qp-design-b">
 <div class="qp-dtabs" role="group">
 <button class="qp-dtab is-on" type="button" data-dtab="frame" aria-pressed="true" data-i18n="qrp.d.frame">ফ্রেম</button>
 <button class="qp-dtab" type="button" data-dtab="shape" aria-pressed="false" data-i18n="qrp.d.shape">শেপ</button>
@@ -177,6 +189,7 @@
 <input id="qp-logofile" type="file" accept="image/png,image/jpeg" hidden>
 <div class="qp-dbox" id="qp-lopts" hidden>
 <div class="qp-colors" id="qp-lcolors"></div>
+</div>
 </div>
 </div>
 </section>

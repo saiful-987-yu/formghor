@@ -342,10 +342,10 @@ grid-template-rows: auto 1fr;
 gap: 24px 36px;
 align-items: start;
 }
-.qp-form {
+.qp-card--in {
 grid-area: form;
 }
-.qp-out {
+.qp-card--out {
 grid-area: out;
 }
 .qp-design {
@@ -367,35 +367,28 @@ padding: 0;
 .qp-preview.is-design svg {
 height: auto;
 }
-.qp-dh {
-margin: 0 0 12px;
-font-size: 1.15rem;
-line-height: 1.4;
-}
 .qp-dtabs {
-display: inline-flex;
-gap: 4px;
-margin-bottom: 14px;
-padding: 4px;
-border: 1px solid var(--g-line);
-border-radius: 999px;
-background: var(--g-surface);
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+margin-bottom: 16px;
+border-bottom: 1px solid var(--g-line);
 }
 .qp-dtab {
-min-height: 40px;
-padding: 0 20px;
+min-height: 44px;
+padding: 0 8px;
 font: inherit;
-font-size: .92rem;
+font-size: .95rem;
 font-weight: 600;
-color: var(--g-text);
+color: var(--g-muted);
 background: transparent;
 border: 0;
-border-radius: 999px;
+border-bottom: 2px solid transparent;
+margin-bottom: -1px;
 cursor: pointer;
 }
 .qp-dtab.is-on {
-background: var(--g-ink);
-color: var(--g-ink-text);
+color: var(--g-text);
+border-bottom-color: var(--g-ink);
 }
 .qp-dpanel {
 display: grid;
@@ -408,10 +401,9 @@ display: none;
 display: grid;
 gap: 12px;
 min-width: 0;
-padding: 14px;
-background: var(--g-surface);
-border: 1px solid var(--g-line);
-border-radius: 16px;
+padding: 12px;
+background: color-mix(in srgb, var(--g-text) 4%, transparent);
+border-radius: 14px;
 }
 .qp-dbox[hidden] {
 display: none;
@@ -568,4 +560,155 @@ font-weight: 600;
 font-size: .8rem;
 font-weight: 400;
 color: var(--g-muted);
+}
+
+.qp-card {
+min-width: 0;
+background: var(--g-surface);
+border: 1px solid var(--g-line);
+border-radius: 20px;
+box-shadow: 0 6px 24px rgba(0, 0, 0, .06);
+}
+.qp-card[hidden] {
+display: none;
+}
+.qp-card-h {
+display: flex;
+align-items: center;
+justify-content: space-between;
+width: 100%;
+min-height: 56px;
+padding: 0 18px;
+font: inherit;
+font-size: 1.02rem;
+font-weight: 700;
+color: var(--g-text);
+text-align: left;
+background: transparent;
+border: 0;
+border-radius: 20px;
+cursor: pointer;
+}
+.qp-card-h svg {
+width: 22px;
+height: 22px;
+fill: none;
+stroke: currentColor;
+stroke-width: 2;
+stroke-linecap: round;
+stroke-linejoin: round;
+transform: rotate(180deg);
+transition: transform .2s ease;
+}
+.qp-card-h[aria-expanded="false"] svg {
+transform: rotate(0deg);
+}
+.qp-card-b {
+padding: 2px 18px 18px;
+}
+.qp-card-b[hidden] {
+display: none;
+}
+.qp-card--out {
+padding: 18px;
+}
+.qp-split {
+position: relative;
+display: flex;
+width: 100%;
+max-width: 360px;
+margin: 0 auto;
+}
+.qp-dl,
+.qp-dlm {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 50px;
+font: inherit;
+font-weight: 700;
+color: var(--g-ink-text);
+background: var(--g-ink);
+border: 0;
+cursor: pointer;
+}
+.qp-dl {
+flex: 1;
+gap: 10px;
+padding: 0 18px;
+border-radius: 999px 0 0 999px;
+}
+.qp-dlm {
+width: 54px;
+border-left: 1px solid color-mix(in srgb, var(--g-ink-text) 28%, transparent);
+border-radius: 0 999px 999px 0;
+}
+.qp-dl svg,
+.qp-dlm svg {
+width: 20px;
+height: 20px;
+fill: none;
+stroke: currentColor;
+stroke-width: 2;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+.qp-dl:disabled {
+opacity: .4;
+cursor: default;
+}
+.qp-dlmenu {
+position: absolute;
+top: calc(100% + 8px);
+right: 0;
+z-index: 20;
+display: grid;
+min-width: 190px;
+padding: 6px;
+background: var(--g-surface);
+border: 1px solid var(--g-line);
+border-radius: 16px;
+box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+.qp-dlmenu[hidden] {
+display: none;
+}
+.qp-dli {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+min-height: 44px;
+padding: 0 12px;
+font: inherit;
+font-weight: 600;
+color: var(--g-text);
+text-align: left;
+background: transparent;
+border: 0;
+border-radius: 10px;
+cursor: pointer;
+}
+.qp-dli:hover {
+background: color-mix(in srgb, var(--g-text) 8%, transparent);
+}
+.qp-dli:disabled {
+opacity: .4;
+cursor: default;
+}
+.qp-dli[hidden] {
+display: none;
+}
+.qp-dli svg {
+width: 18px;
+height: 18px;
+fill: none;
+stroke: currentColor;
+stroke-width: 2.4;
+stroke-linecap: round;
+stroke-linejoin: round;
+visibility: hidden;
+}
+.qp-dli[aria-checked="true"] svg {
+visibility: visible;
 }

@@ -4,7 +4,7 @@ var BORDER = 4;
 var MAX_BARCODE = 80;
 var CODE128 = ['212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312', '132212', '221213', '221312', '231212', '112232', '122132', '122231', '113222', '123122', '123221', '223211', '221132', '221231', '213212', '223112', '312131', '311222', '321122', '321221', '312212', '322112', '322211', '212123', '212321', '232121', '111323', '131123', '131321', '112313', '132113', '132311', '211313', '231113', '231311', '112133', '112331', '132131', '113123', '113321', '133121', '313121', '211331', '231131', '213113', '213311', '213131', '311123', '311321', '331121', '312113', '312311', '332111', '314111', '221411', '431111', '111224', '111422', '121124', '121421', '141122', '141221', '112214', '112412', '122114', '122411', '142112', '142211', '241211', '221114', '413111', '241112', '134111', '111242', '121142', '121241', '114212', '124112', '124211', '411212', '421112', '421211', '212141', '214121', '412121', '111143', '111341', '131141', '114113', '114311', '411113', '411311', '113141', '114131', '311141', '411131', '211412', '211214', '211232', '2331112'];
 var FONT = 'system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", "Kalpurush", "Nirmala UI", Roboto, sans-serif';
-var state = { type: 'text', payload: '', matrix: null, barcode: '', group: null, design: null };
+var state = { type: 'text', payload: '', matrix: null, barcode: '', group: null, design: null, fmt: 'png' };
 var scan = { stream: null, timer: 0, busy: false, lib: false };
 var statusKey = '';
 var toastTimer = 0;
@@ -248,7 +248,7 @@ window.setTimeout(function () {
 URL.revokeObjectURL(url);
 }, 4000);
 }
-function pngDownload(m) {
+function qrCanvas(m) {
 var full = m.length + BORDER * 2;
 var scale = Math.max(4, Math.floor(1024 / full));
 var canvas = document.createElement('canvas');
@@ -262,11 +262,17 @@ var list = runs(m);
 for (var i = 0; i < list.length; i++) {
 ctx.fillRect((list[i][0] + BORDER) * scale, (list[i][1] + BORDER) * scale, list[i][2] * scale, scale);
 }
+return canvas;
+}
+function saveCanvas(canvas, base, ext) {
 canvas.toBlob(function (blob) {
 if (blob) {
-save(blob, fileName('qr-code', 'png'));
+save(blob, fileName(base, ext));
 }
-}, 'image/png');
+}, ext === 'jpg' ? 'image/jpeg' : 'image/png', 0.95);
+}
+function pngDownload(m) {
+saveCanvas(qrCanvas(m), 'qr-code', 'png');
 }
 function num(v) {
 return (Math.round(v * 100) / 100).toString();
@@ -307,7 +313,7 @@ pdf += ('0000000000' + offsets[k]).slice(-10) + ' 00000 n \n';
 pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
 save(new Blob([pdf], { type: 'application/pdf' }), fileName('qr-code', 'pdf'));
 }
-function barcodeDownload(text, bits) {
+function barcodeCanvas(text, bits) {
 var quiet = 10;
 var total = bits.length + quiet * 2;
 var scale = Math.max(2, Math.min(6, Math.floor(1400 / total)));
@@ -340,11 +346,10 @@ font -= 2;
 ctx.font = 'bold ' + font + 'px monospace';
 }
 ctx.fillText(text, canvas.width / 2, barH + 36);
-canvas.toBlob(function (blob) {
-if (blob) {
-save(blob, fileName('barcode', 'png'));
+return canvas;
 }
-}, 'image/png');
+function barcodeDownload(text, bits) {
+saveCanvas(barcodeCanvas(text, bits), 'barcode', 'png');
 }
 function xmlEsc(s) {
 return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -556,7 +561,7 @@ reader.readAsArrayBuffer(blob);
 function groupPdf(items) {
 pdfFromCanvas(groupCanvas(items, 3), 'qr-group');
 }
-function svgCanvas(res, outW, done) {
+function svgCanvas(res, outW, done, clear) {
 var svg = res.svg.replace('<svg ', '<svg width="' + res.w + '" height="' + res.h + '" ');
 var url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
 var img = new Image();
@@ -565,8 +570,10 @@ var canvas = document.createElement('canvas');
 canvas.width = outW;
 canvas.height = Math.round(outW * res.h / res.w);
 var ctx = canvas.getContext('2d');
+if (!clear) {
 ctx.fillStyle = '#ffffff';
 ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 URL.revokeObjectURL(url);
 done(canvas);
@@ -596,13 +603,9 @@ var note = $('qp-note');
 note.textContent = key ? G.t(key) : '';
 note.setAttribute('data-key', key || '');
 }
-function update() {
+function render() {
 var type = state.type;
 var preview = $('qp-preview');
-var png = $('qp-png');
-var pdf = $('qp-pdf');
-var third = $('qp-bar');
-var thirdKey = type === 'barcode' ? 'qrp.qrbtn' : 'qrp.bar';
 var dpanel = $('qp-design');
 if (dpanel) {
 dpanel.hidden = type === 'group' || type === 'barcode';
@@ -612,9 +615,6 @@ state.payload = '';
 state.matrix = null;
 state.barcode = '';
 state.group = null;
-third.setAttribute('data-i18n', thirdKey);
-third.textContent = G.t(thirdKey);
-third.hidden = type === 'group';
 function show(key) {
 preview.classList.remove('is-design');
 preview.innerHTML = '';
@@ -651,9 +651,6 @@ show('qrp.empty');
 state.group = items;
 draw(groupSvg(items));
 }
-png.disabled = !state.group;
-pdf.disabled = !state.group;
-third.disabled = true;
 return;
 }
 if (type === 'barcode') {
@@ -671,9 +668,6 @@ state.matrix = G.qr && G.qr.matrix ? G.qr.matrix(text) : null;
 draw(barcodeSvg(text, bits));
 }
 }
-png.disabled = !state.barcode;
-pdf.disabled = !state.barcode;
-third.disabled = !state.matrix;
 return;
 }
 var payload = buildPayload(type);
@@ -700,12 +694,137 @@ state.barcode = code128(payload) || '';
 setNote(built && built.skipped ? 'qrp.d.logoLong' : (state.barcode ? '' : 'qrp.barNote'));
 }
 }
-png.disabled = !state.matrix;
-pdf.disabled = !state.matrix;
-third.disabled = !state.barcode;
+}
+function mainOk() {
+if (state.type === 'group') {
+return !!state.group;
+}
+if (state.type === 'barcode') {
+return !!state.barcode;
+}
+return !!state.matrix;
+}
+function altOk() {
+if (state.type === 'group') {
+return false;
+}
+if (state.type === 'barcode') {
+return !!state.matrix;
+}
+return !!state.barcode;
+}
+function effFmt() {
+if (state.type === 'group' && (state.fmt === 'alt' || state.fmt === 'tp')) {
+return 'png';
+}
+if (state.type === 'barcode' && state.fmt === 'tp') {
+return 'png';
+}
+return state.fmt;
+}
+function fmtName(f) {
+if (f === 'alt') {
+return state.type === 'barcode' ? 'QR' : 'Barcode';
+}
+if (f === 'tp') {
+return 'Transparent PNG';
+}
+return f.toUpperCase();
+}
+function refreshDl() {
+var f = effFmt();
+$('qp-dl-f').textContent = fmtName(f);
+$('qp-dl').disabled = !(f === 'alt' ? altOk() : (f === 'tp' ? !!state.matrix : mainOk()));
+$('qp-dli-alt').textContent = fmtName('alt');
+var items = $('qp-dlmenu').children;
+for (var i = 0; i < items.length; i++) {
+var fmt = items[i].getAttribute('data-fmt');
+items[i].setAttribute('aria-checked', fmt === f ? 'true' : 'false');
+if (fmt === 'alt') {
+items[i].hidden = state.type === 'group';
+items[i].disabled = !altOk();
+}
+if (fmt === 'tp') {
+items[i].hidden = state.type === 'group' || state.type === 'barcode';
+items[i].disabled = !state.matrix;
+}
+}
+}
+function update() {
+render();
+refreshDl();
+}
+function download() {
+var f = effFmt();
+var t = state.type;
+if (f === 'tp') {
+var tr = G.qrDesign ? G.qrDesign.transparent(state.payload) : null;
+if (tr) {
+var px = Math.max(4, Math.floor(1200 / tr.w)) * tr.w;
+svgCanvas(tr, px, function (canvas) {
+saveCanvas(canvas, 'qr-transparent', 'png');
+}, true);
+}
+return;
+}
+if (f === 'alt') {
+if (t === 'barcode') {
+if (state.matrix) {
+pngDownload(state.matrix);
+}
+} else if (state.barcode) {
+barcodeDownload(state.payload, state.barcode);
+}
+return;
+}
+if (t === 'group') {
+if (!state.group) {
+return;
+}
+if (f === 'pdf') {
+groupPdf(state.group);
+} else {
+saveCanvas(groupCanvas(state.group, 2), 'qr-group', f);
+}
+return;
+}
+if (t === 'barcode') {
+if (!state.barcode) {
+return;
+}
+if (f === 'pdf') {
+barcodePdf(state.payload, state.barcode);
+} else {
+saveCanvas(barcodeCanvas(state.payload, state.barcode), 'barcode', f);
+}
+return;
+}
+if (state.design) {
+if (f === 'pdf') {
+designPdf(state.design);
+} else {
+svgCanvas(state.design, 1600, function (canvas) {
+saveCanvas(canvas, 'qr-code', f);
+});
+}
+return;
+}
+if (!state.matrix) {
+return;
+}
+if (f === 'pdf') {
+pdfDownload(state.matrix);
+} else {
+saveCanvas(qrCanvas(state.matrix), 'qr-code', f);
+}
 }
 function setType(type) {
 state.type = type;
+var inHead = document.querySelector('.qp-card--in .qp-card-h');
+if (inHead) {
+inHead.setAttribute('aria-expanded', 'true');
+$('qp-form').hidden = false;
+}
 var chips = document.querySelectorAll('.qp-chip');
 for (var i = 0; i < chips.length; i++) {
 var on = chips[i].getAttribute('data-type') === type;
@@ -1036,45 +1155,48 @@ setType(e.currentTarget.getAttribute('data-type'));
 }
 $('qp-form').addEventListener('input', update);
 $('qp-form').addEventListener('change', update);
-$('qp-png').addEventListener('click', function () {
-if (state.type === 'group') {
-if (state.group) {
-groupPng(state.group);
+$('qp-dl').addEventListener('click', download);
+var split = $('qp-split');
+var more = $('qp-dlmore');
+var menu = $('qp-dlmenu');
+function closeMenu() {
+menu.hidden = true;
+more.setAttribute('aria-expanded', 'false');
 }
-} else if (state.type === 'barcode') {
-if (state.barcode) {
-barcodeDownload(state.payload, state.barcode);
+more.addEventListener('click', function () {
+var open = menu.hidden;
+menu.hidden = !open;
+more.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+menu.addEventListener('click', function (e) {
+var item = e.target.closest('.qp-dli');
+if (!item || item.disabled) {
+return;
 }
-} else if (state.design) {
-designPng(state.design);
-} else if (state.matrix) {
-pngDownload(state.matrix);
+state.fmt = item.getAttribute('data-fmt');
+refreshDl();
+closeMenu();
+});
+document.addEventListener('click', function (e) {
+if (!split.contains(e.target)) {
+closeMenu();
 }
 });
-$('qp-pdf').addEventListener('click', function () {
-if (state.type === 'group') {
-if (state.group) {
-groupPdf(state.group);
-}
-} else if (state.type === 'barcode') {
-if (state.barcode) {
-barcodePdf(state.payload, state.barcode);
-}
-} else if (state.design) {
-designPdf(state.design);
-} else if (state.matrix) {
-pdfDownload(state.matrix);
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && !menu.hidden) {
+closeMenu();
+more.focus();
 }
 });
-$('qp-bar').addEventListener('click', function () {
-if (state.type === 'barcode') {
-if (state.matrix) {
-pngDownload(state.matrix);
-}
-} else if (state.barcode) {
-barcodeDownload(state.payload, state.barcode);
-}
+var heads = document.querySelectorAll('.qp-card-h');
+for (var h = 0; h < heads.length; h++) {
+heads[h].addEventListener('click', function (e) {
+var head = e.currentTarget;
+var open = head.getAttribute('aria-expanded') === 'true';
+head.setAttribute('aria-expanded', open ? 'false' : 'true');
+$(head.getAttribute('aria-controls')).hidden = open;
 });
+}
 $('qp-tab-make').addEventListener('click', function () {
 showTab('make');
 });
@@ -1110,6 +1232,7 @@ window.addEventListener('pagehide', stopCamera);
 document.addEventListener('g:langchange', function () {
 applyPlaceholders();
 refreshTools();
+refreshDl();
 var preview = $('qp-preview');
 var key = preview.getAttribute('data-empty');
 if (key) {

@@ -199,10 +199,8 @@ return '<circle cx="' + cx + '" cy="' + cx + '" r="' + n2(ld / 2) + '" fill="' +
 }
 return '';
 }
-function qrGroup(m, d, x, y, S, useLogo) {
+function qrBody(m, d, useLogo) {
 var n = m.length;
-var full = n + 8;
-var k = S / full;
 var cx = n / 2;
 var ld = logoDia(n);
 var square = d.logo === 'upload';
@@ -227,16 +225,32 @@ for (var i = 0; i < eyes.length; i++) {
 rings += ringPath(eyes[i][0], eyes[i][1], d.outer);
 centers += centerPath(eyes[i][0] + 2, eyes[i][1] + 2, d.inner);
 }
-var out = '<g transform="translate(' + n2(x) + ' ' + n2(y) + ') scale(' + (Math.round(k * 100000) / 100000) + ')">';
-out += '<rect width="' + full + '" height="' + full + '" fill="' + d.bg + '"/>';
-out += '<g transform="translate(4 4)">';
-out += '<path fill="' + d.fg + '" d="' + modulesPath(m, d.shape, skip) + '"/>';
+var out = '<path fill="' + d.fg + '" d="' + modulesPath(m, d.shape, skip) + '"/>';
 out += '<path fill="' + d.fg + '" fill-rule="evenodd" d="' + rings + '"/>';
 out += '<path fill="' + d.eye + '" d="' + centers + '"/>';
 if (useLogo) {
 out += logoMarkup(n, d);
 }
-return out + '</g></g>';
+return out;
+}
+function qrGroup(m, d, x, y, S, useLogo) {
+var full = m.length + 8;
+var k = S / full;
+var out = '<g transform="translate(' + n2(x) + ' ' + n2(y) + ') scale(' + (Math.round(k * 100000) / 100000) + ')">';
+out += '<rect width="' + full + '" height="' + full + '" fill="' + d.bg + '"/>';
+out += '<g transform="translate(4 4)">' + qrBody(m, d, useLogo) + '</g></g>';
+return out;
+}
+function transparent(payload) {
+if (!G.qr || !G.qr.matrix) {
+return null;
+}
+var m = G.qr.matrix(payload);
+if (!m) {
+return null;
+}
+var n = m.length;
+return { svg: '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ' + n + ' ' + n + '" role="img">' + qrBody(m, D, false) + '</svg>', w: n, h: n };
 }
 function label(text, x, y, size, color, maxW) {
 if (!text) {
@@ -695,6 +709,7 @@ active: function () {
 return !isDefault();
 },
 build: build,
+transparent: transparent,
 onChange: function (fn) {
 onChange = fn;
 },
