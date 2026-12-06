@@ -60,9 +60,11 @@
 <h1 class="g-section-title" data-i18n="qrp.title">QR কোড টুল</h1>
 </div>
 <p class="g-section-sub" data-i18n="qrp.sub">লেখা বা লিংক থেকে QR বানান, ছবি, PDF বা বারকোড নামান, অথবা ক্যামেরায় QR স্ক্যান করুন।</p>
-<div class="qp-tabs" role="group">
-<button class="qp-tab is-on" id="qp-tab-make" type="button" aria-selected="true" data-i18n="qrp.tab.make">QR বানান</button>
-<button class="qp-tab" id="qp-tab-scan" type="button" aria-selected="false" data-i18n="qrp.tab.scan">স্ক্যান করুন</button>
+<div class="qp-tabs" id="qp-tabs" role="group" data-on="make">
+<span class="qp-pill" aria-hidden="true"></span>
+<button class="qp-tab is-on" id="qp-tab-make" type="button" aria-selected="true" data-i18n-label="qrp.tab.makeFull"><span data-i18n="qrp.tab.make">তৈরি করুন</span></button>
+<span class="qp-mid" aria-hidden="true">QR</span>
+<button class="qp-tab" id="qp-tab-scan" type="button" aria-selected="false" data-i18n-label="qrp.tab.scanFull"><span data-i18n="qrp.tab.scan">স্ক্যান করুন</span></button>
 </div>
 <div class="qp-panel" id="qp-make">
 <div class="qp-types" role="group">

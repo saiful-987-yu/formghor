@@ -727,7 +727,7 @@ if (f === 'alt') {
 return state.type === 'barcode' ? 'QR' : 'Barcode';
 }
 if (f === 'tp') {
-return 'Transparent PNG';
+return 'T-PNG';
 }
 return f.toUpperCase();
 }
@@ -1108,6 +1108,7 @@ function showTab(name) {
 var make = name === 'make';
 $('qp-make').hidden = !make;
 $('qp-scan').hidden = make;
+$('qp-tabs').setAttribute('data-on', make ? 'make' : 'scan');
 $('qp-tab-make').classList.toggle('is-on', make);
 $('qp-tab-scan').classList.toggle('is-on', !make);
 $('qp-tab-make').setAttribute('aria-selected', make ? 'true' : 'false');
