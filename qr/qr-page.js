@@ -4,7 +4,7 @@ var BORDER = 4;
 var MAX_BARCODE = 80;
 var CODE128 = ['212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312', '132212', '221213', '221312', '231212', '112232', '122132', '122231', '113222', '123122', '123221', '223211', '221132', '221231', '213212', '223112', '312131', '311222', '321122', '321221', '312212', '322112', '322211', '212123', '212321', '232121', '111323', '131123', '131321', '112313', '132113', '132311', '211313', '231113', '231311', '112133', '112331', '132131', '113123', '113321', '133121', '313121', '211331', '231131', '213113', '213311', '213131', '311123', '311321', '331121', '312113', '312311', '332111', '314111', '221411', '431111', '111224', '111422', '121124', '121421', '141122', '141221', '112214', '112412', '122114', '122411', '142112', '142211', '241211', '221114', '413111', '241112', '134111', '111242', '121142', '121241', '114212', '124112', '124211', '411212', '421112', '421211', '212141', '214121', '412121', '111143', '111341', '131141', '114113', '114311', '411113', '411311', '113141', '114131', '311141', '411131', '211412', '211214', '211232', '2331112'];
 var FONT = 'system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", "Kalpurush", "Nirmala UI", Roboto, sans-serif';
-var state = { type: 'text', payload: '', matrix: null, barcode: '', group: null };
+var state = { type: 'text', payload: '', matrix: null, barcode: '', group: null, design: null };
 var scan = { stream: null, timer: 0, busy: false, lib: false };
 var statusKey = '';
 var toastTimer = 0;
@@ -32,6 +32,7 @@ toastTimer = window.setTimeout(function () {
 node.classList.remove('g-toast--show');
 }, 2400);
 }
+G.qrToast = toast;
 function escWifi(s) {
 return s.replace(/([\\;,:"])/g, '\\$1');
 }
@@ -521,8 +522,7 @@ save(blob, fileName('qr-group', 'png'));
 }
 }, 'image/png');
 }
-function groupPdf(items) {
-var canvas = groupCanvas(items, 3);
+function pdfFromCanvas(canvas, base) {
 canvas.toBlob(function (blob) {
 if (!blob) {
 return;
@@ -548,10 +548,48 @@ var objs = [
 ['<< /Length ' + body.length + ' >>\nstream\n' + body + 'endstream'],
 ['<< /Type /XObject /Subtype /Image /Width ' + canvas.width + ' /Height ' + canvas.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bytes.length + ' >>\nstream\n', bytes, '\nendstream']
 ];
-save(pdfFile(objs), fileName('qr-group', 'pdf'));
+save(pdfFile(objs), fileName(base, 'pdf'));
 };
 reader.readAsArrayBuffer(blob);
 }, 'image/jpeg', 0.95);
+}
+function groupPdf(items) {
+pdfFromCanvas(groupCanvas(items, 3), 'qr-group');
+}
+function svgCanvas(res, outW, done) {
+var svg = res.svg.replace('<svg ', '<svg width="' + res.w + '" height="' + res.h + '" ');
+var url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+var img = new Image();
+img.onload = function () {
+var canvas = document.createElement('canvas');
+canvas.width = outW;
+canvas.height = Math.round(outW * res.h / res.w);
+var ctx = canvas.getContext('2d');
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+URL.revokeObjectURL(url);
+done(canvas);
+};
+img.onerror = function () {
+URL.revokeObjectURL(url);
+toast(G.t('qrp.dlFail'));
+};
+img.src = url;
+}
+function designPng(res) {
+svgCanvas(res, 1600, function (canvas) {
+canvas.toBlob(function (blob) {
+if (blob) {
+save(blob, fileName('qr-code', 'png'));
+}
+}, 'image/png');
+});
+}
+function designPdf(res) {
+svgCanvas(res, 2000, function (canvas) {
+pdfFromCanvas(canvas, 'qr-code');
+});
 }
 function setNote(key) {
 var note = $('qp-note');
@@ -565,6 +603,11 @@ var png = $('qp-png');
 var pdf = $('qp-pdf');
 var third = $('qp-bar');
 var thirdKey = type === 'barcode' ? 'qrp.qrbtn' : 'qrp.bar';
+var dpanel = $('qp-design');
+if (dpanel) {
+dpanel.hidden = type === 'group' || type === 'barcode';
+}
+state.design = null;
 state.payload = '';
 state.matrix = null;
 state.barcode = '';
@@ -573,12 +616,14 @@ third.setAttribute('data-i18n', thirdKey);
 third.textContent = G.t(thirdKey);
 third.hidden = type === 'group';
 function show(key) {
+preview.classList.remove('is-design');
 preview.innerHTML = '';
 preview.setAttribute('data-empty', key);
 preview.textContent = G.t(key);
 preview.classList.remove('has-qr');
 }
-function draw(svg) {
+function draw(svg, designed) {
+preview.classList.toggle('is-design', !!designed);
 preview.removeAttribute('data-empty');
 preview.innerHTML = svg;
 preview.classList.add('has-qr');
@@ -641,11 +686,18 @@ if (!m) {
 show('qrp.long');
 } else {
 state.matrix = m;
+var D = G.qrDesign;
+var built = D && D.active() ? D.build(payload) : null;
+if (built) {
+state.design = built;
+draw(built.svg, true);
+} else {
 draw(svgOf(m));
+}
 if (payload.length <= MAX_BARCODE) {
 state.barcode = code128(payload) || '';
 }
-setNote(state.barcode ? '' : 'qrp.barNote');
+setNote(built && built.skipped ? 'qrp.d.logoLong' : (state.barcode ? '' : 'qrp.barNote'));
 }
 }
 png.disabled = !state.matrix;
@@ -709,7 +761,7 @@ btn.setAttribute('aria-label', label);
 btn.title = label;
 }
 function addTools() {
-var nodes = document.querySelectorAll('#qp-form input[type="text"], #qp-form input[type="tel"], #qp-form input[type="email"], #qp-form input[type="url"], #qp-form textarea');
+var nodes = document.querySelectorAll('#qp-form input[type="text"], #qp-form input[type="tel"], #qp-form input[type="email"], #qp-form input[type="url"], #qp-form textarea, #qp-ftext');
 for (var i = 0; i < nodes.length; i++) {
 (function (node) {
 var wrap = document.createElement('div');
@@ -993,6 +1045,8 @@ groupPng(state.group);
 if (state.barcode) {
 barcodeDownload(state.payload, state.barcode);
 }
+} else if (state.design) {
+designPng(state.design);
 } else if (state.matrix) {
 pngDownload(state.matrix);
 }
@@ -1006,6 +1060,8 @@ groupPdf(state.group);
 if (state.barcode) {
 barcodePdf(state.payload, state.barcode);
 }
+} else if (state.design) {
+designPdf(state.design);
 } else if (state.matrix) {
 pdfDownload(state.matrix);
 }
@@ -1067,6 +1123,9 @@ if (statusKey) {
 $('qp-scan-status').textContent = G.t(statusKey);
 }
 });
+if (G.qrDesign) {
+G.qrDesign.onChange(update);
+}
 addTools();
 applyPlaceholders();
 setType('text');

@@ -82,6 +82,9 @@ text-overflow: ellipsis;
 display: grid;
 gap: 24px;
 }
+.qp-design {
+min-width: 0;
+}
 .qp-fields {
 display: grid;
 gap: 14px;
@@ -334,8 +337,19 @@ line-height: 1.6;
 @media (min-width: 760px) {
 .qp-grid {
 grid-template-columns: 1fr 340px;
-gap: 36px;
+grid-template-areas: "form out" "design out";
+grid-template-rows: auto 1fr;
+gap: 24px 36px;
 align-items: start;
+}
+.qp-form {
+grid-area: form;
+}
+.qp-out {
+grid-area: out;
+}
+.qp-design {
+grid-area: design;
 }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -343,4 +357,215 @@ align-items: start;
 .qp-chip {
 transition: none;
 }
+}
+
+.qp-preview.is-design {
+display: block;
+aspect-ratio: auto;
+padding: 0;
+}
+.qp-preview.is-design svg {
+height: auto;
+}
+.qp-dh {
+margin: 0 0 12px;
+font-size: 1.15rem;
+line-height: 1.4;
+}
+.qp-dtabs {
+display: inline-flex;
+gap: 4px;
+margin-bottom: 14px;
+padding: 4px;
+border: 1px solid var(--g-line);
+border-radius: 999px;
+background: var(--g-surface);
+}
+.qp-dtab {
+min-height: 40px;
+padding: 0 20px;
+font: inherit;
+font-size: .92rem;
+font-weight: 600;
+color: var(--g-text);
+background: transparent;
+border: 0;
+border-radius: 999px;
+cursor: pointer;
+}
+.qp-dtab.is-on {
+background: var(--g-ink);
+color: var(--g-ink-text);
+}
+.qp-dpanel {
+display: grid;
+gap: 14px;
+}
+.qp-dpanel[hidden] {
+display: none;
+}
+.qp-dbox {
+display: grid;
+gap: 12px;
+min-width: 0;
+padding: 14px;
+background: var(--g-surface);
+border: 1px solid var(--g-line);
+border-radius: 16px;
+}
+.qp-dbox[hidden] {
+display: none;
+}
+.qp-dt {
+font-size: .95rem;
+font-weight: 700;
+}
+.qp-strip {
+display: flex;
+gap: 10px;
+padding: 4px 2px 8px;
+overflow-x: auto;
+scroll-snap-type: x proximity;
+-webkit-overflow-scrolling: touch;
+}
+.qp-opt {
+display: inline-flex;
+flex: none;
+align-items: center;
+justify-content: center;
+width: 64px;
+height: 64px;
+padding: 8px;
+color: var(--g-text);
+background: transparent;
+border: 2px solid transparent;
+border-radius: 14px;
+cursor: pointer;
+scroll-snap-align: start;
+}
+.qp-opt--frame {
+width: 76px;
+height: 76px;
+}
+.qp-opt svg {
+width: 100%;
+height: 100%;
+}
+.qp-opt img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+border-radius: 8px;
+}
+.qp-opt[aria-pressed="true"] {
+border-color: var(--g-ink);
+background: color-mix(in srgb, var(--g-text) 8%, transparent);
+}
+.qp-none {
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+opacity: .55;
+}
+.qp-colors {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 12px;
+}
+.qp-color {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: 6px;
+min-width: 0;
+}
+.qp-color[hidden] {
+display: none;
+}
+.qp-cbox {
+min-width: 0;
+display: flex;
+align-items: center;
+gap: 8px;
+min-height: 46px;
+padding: 0 8px 0 12px;
+background: var(--g-bg, var(--g-surface));
+border: 1px solid var(--g-line);
+border-radius: 12px;
+}
+.qp-hex {
+flex: 1;
+width: 100%;
+min-width: 0;
+padding: 0;
+font: inherit;
+font-size: .92rem;
+letter-spacing: .02em;
+color: var(--g-text);
+background: transparent;
+border: 0;
+outline: 0;
+}
+.qp-sw {
+position: relative;
+flex: none;
+width: 28px;
+height: 28px;
+overflow: hidden;
+border: 1px solid var(--g-line);
+border-radius: 8px;
+cursor: pointer;
+}
+.qp-sw input {
+position: absolute;
+inset: -6px;
+width: 44px;
+height: 44px;
+padding: 0;
+opacity: 0;
+cursor: pointer;
+}
+.qp-warn {
+margin: 0;
+padding: 10px 12px;
+font-size: .88rem;
+line-height: 1.55;
+color: #92400e;
+background: #fef3c7;
+border-radius: 10px;
+}
+.qp-warn[hidden] {
+display: none;
+}
+.qp-drop {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 16px;
+cursor: pointer;
+background: var(--g-surface);
+border: 1.5px dashed var(--g-line);
+border-radius: 14px;
+}
+.qp-drop.is-over {
+border-color: var(--g-ink);
+}
+.qp-drop svg {
+flex: none;
+width: 28px;
+height: 28px;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+.qp-drop-t {
+display: grid;
+gap: 2px;
+font-weight: 600;
+}
+.qp-drop-t small {
+font-size: .8rem;
+font-weight: 400;
+color: var(--g-muted);
 }

@@ -138,6 +138,48 @@
 </div>
 <p class="qp-note" id="qp-note"></p>
 </div>
+<section class="qp-design" id="qp-design">
+<h2 class="qp-dh" data-i18n="qrp.design">ডিজাইন</h2>
+<div class="qp-dtabs" role="group">
+<button class="qp-dtab is-on" type="button" data-dtab="frame" aria-pressed="true" data-i18n="qrp.d.frame">ফ্রেম</button>
+<button class="qp-dtab" type="button" data-dtab="shape" aria-pressed="false" data-i18n="qrp.d.shape">শেপ</button>
+<button class="qp-dtab" type="button" data-dtab="logo" aria-pressed="false" data-i18n="qrp.d.logo">লোগো</button>
+</div>
+<div class="qp-dpanel" data-dpanel="frame">
+<div class="qp-strip" id="qp-frames" role="group"></div>
+<div class="qp-dbox" id="qp-fopts" hidden>
+<label class="qp-field"><span class="qp-label" data-i18n="qrp.d.text">লেখা</span><input id="qp-ftext" type="text" maxlength="24" autocomplete="off" data-ph="qrp.ph.ftext"></label>
+<div class="qp-colors" id="qp-fcolors"></div>
+</div>
+</div>
+<div class="qp-dpanel" data-dpanel="shape" hidden>
+<div class="qp-dbox">
+<span class="qp-dt" data-i18n="qrp.d.dots">ডটের স্টাইল</span>
+<div class="qp-strip" id="qp-shapes" role="group"></div>
+</div>
+<div class="qp-dbox">
+<span class="qp-dt" data-i18n="qrp.d.outer">কোণার বর্ডারের স্টাইল</span>
+<div class="qp-strip" id="qp-outers" role="group"></div>
+<span class="qp-dt" data-i18n="qrp.d.inner">কোণার মাঝের স্টাইল</span>
+<div class="qp-strip" id="qp-inners" role="group"></div>
+</div>
+<div class="qp-dbox">
+<div class="qp-colors" id="qp-scolors"></div>
+<p class="qp-warn" id="qp-warn" hidden data-i18n="qrp.d.warn">এই রঙে QR স্ক্যান নাও হতে পারে। গাঢ় ডট আর হালকা ব্যাকগ্রাউন্ড ব্যবহার করুন।</p>
+</div>
+</div>
+<div class="qp-dpanel" data-dpanel="logo" hidden>
+<div class="qp-strip" id="qp-logos" role="group"></div>
+<div class="qp-drop" id="qp-drop" role="button" tabindex="0">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.9A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5M12 21v-8M9 15.5l3-3 3 3"/></svg>
+<span class="qp-drop-t"><span data-i18n="qrp.d.drop">ক্লিক করে বা টেনে এনে লোগো আপলোড করুন</span><small data-i18n="qrp.d.dropSub">(JPG, JPEG বা PNG / সর্বোচ্চ ২MB)</small></span>
+</div>
+<input id="qp-logofile" type="file" accept="image/png,image/jpeg" hidden>
+<div class="qp-dbox" id="qp-lopts" hidden>
+<div class="qp-colors" id="qp-lcolors"></div>
+</div>
+</div>
+</section>
 </div>
 </div>
 <div class="qp-panel" id="qp-scan" hidden>
@@ -175,6 +217,7 @@
 <script src="../core/profile.js"></script>
 <script src="../core/footer.js"></script>
 <script src="../core/qr.js"></script>
+<script src="qr-design.js"></script>
 <script src="qr-page.js"></script>
 </body>
 </html>
