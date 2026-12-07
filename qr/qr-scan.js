@@ -239,6 +239,11 @@ return !!navigator.share;
 function shareAct(payload) {
 return act('qrs.a.share', 'share', { share: payload });
 }
+function addShare(info, payload) {
+if (canShare()) {
+info.actions.push(shareAct(payload));
+}
+}
 function analyze(raw) {
 var s = raw.trim();
 var m;
@@ -258,10 +263,10 @@ info.rows.push({ key: 'qrs.f.sec', value: sec === 'nopass' ? '' : w.t.toUpperCas
 if (w.h) {
 info.rows.push({ key: 'qrs.f.hidden', valueKey: 'qrs.v.yes', copy: false });
 }
-if (w.p) {
-info.actions.push(act('qrs.a.copyPass', 'copy', { copy: w.p, primary: true }));
+addShare(info, { text: 'WiFi: ' + w.s + (w.p ? '\n' + G.t('qrs.f.pass') + ': ' + w.p : '') });
+if (info.actions.length) {
+info.actions[0].primary = true;
 }
-info.actions.push(act('qrs.a.copyName', 'copy', { copy: w.s, primary: !w.p }));
 info.note = 'qrs.wifiHint';
 info.summary = w.s;
 info.create = { type: 'wifi', fill: { 'qp-ssid': w.s, 'qp-pass': w.p, 'qp-sec': sec, 'qp-hidden': w.h } };
@@ -296,7 +301,7 @@ info.rows.push(row('qrs.f.addr', c.addr, { multi: true }));
 if (c.note) {
 info.rows.push(row('qrs.f.note', c.note, { multi: true }));
 }
-info.actions.push(act('qrs.a.save', 'save', { vcf: vcf, primary: true }));
+info.actions.push(act('qrs.a.save', 'save', { vcf: vcf, primary: true, text: true }));
 if (c.phones.length) {
 info.actions.push(act('qrs.a.call', 'call', { href: 'tel:' + cleanTel(c.phones[0]) }));
 }
@@ -306,7 +311,7 @@ info.actions.push(act('qrs.a.email', 'mail', { href: 'mailto:' + c.emails[0] }))
 var all = [c.name, c.org].concat(c.phones, c.emails, c.urls).filter(function (x) {
 return x;
 }).join('\n');
-info.actions.push(act('qrs.a.copyAll', 'copy', { copy: all }));
+addShare(info, { text: all });
 info.summary = c.name || (c.phones[0] || c.emails[0] || '');
 info.create = { type: 'contact', fill: { 'qp-cname': c.name, 'qp-cphone': c.phones[0] || '', 'qp-cemail': c.emails[0] || '', 'qp-corg': c.org, 'qp-curl': c.urls[0] || '' } };
 return info;
@@ -319,7 +324,7 @@ info.rows.push(row('qrs.f.num', num.trim(), { strong: true }));
 info.actions.push(act('qrs.a.call', 'call', { href: 'tel:' + n, primary: true }));
 info.actions.push(act('qrs.a.wa', 'wa', { href: 'https://wa.me/' + waNum(n), blank: true }));
 info.actions.push(act('qrs.a.sms', 'sms', { href: 'sms:' + n }));
-info.actions.push(act('qrs.a.copy', 'copy', { copy: num.trim() }));
+addShare(info, { text: num.trim() });
 info.summary = num.trim();
 info.create = { type: 'phone', fill: { 'qp-phone': n } };
 return info;
@@ -349,10 +354,7 @@ if (msg) {
 info.rows.push(row('qrs.f.msg', msg, { multi: true }));
 }
 info.actions.push(act('qrs.a.send', 'sms', { href: 'sms:' + cleanTel(num) + (msg ? '?body=' + encodeURIComponent(msg) : ''), primary: true }));
-if (msg) {
-info.actions.push(act('qrs.a.copyMsg', 'copy', { copy: msg }));
-}
-info.actions.push(act('qrs.a.copyNum', 'copy', { copy: num }));
+addShare(info, { text: num + (msg ? '\n' + msg : '') });
 info.summary = num + (msg ? ' - ' + msg.slice(0, 40) : '');
 info.create = { type: 'sms', fill: { 'qp-smsnum': cleanTel(num), 'qp-smsmsg': msg } };
 return info;
@@ -368,10 +370,7 @@ if (body) {
 info.rows.push(row('qrs.f.msg', body, { multi: true }));
 }
 info.actions.push(act('qrs.a.email', 'mail', { href: href, primary: true }));
-info.actions.push(act('qrs.a.copyAddr', 'copy', { copy: addr }));
-if (body) {
-info.actions.push(act('qrs.a.copyMsg', 'copy', { copy: body }));
-}
+addShare(info, { text: addr + (sub ? '\n' + sub : '') + (body ? '\n' + body : '') });
 info.summary = addr + (sub ? ' - ' + sub : '');
 info.create = { type: 'email', fill: { 'qp-email': addr, 'qp-esub': sub, 'qp-ebody': body } };
 return info;
@@ -403,7 +402,7 @@ info.icon = 'pin';
 info.rows.push(row('qrs.f.lat', m[1]));
 info.rows.push(row('qrs.f.lng', m[2]));
 info.actions.push(act('qrs.a.maps', 'pin', { href: 'https://www.google.com/maps?q=' + m[1] + ',' + m[2], blank: true, primary: true }));
-info.actions.push(act('qrs.a.copy', 'copy', { copy: m[1] + ', ' + m[2] }));
+addShare(info, { url: 'https://www.google.com/maps?q=' + m[1] + ',' + m[2] });
 info.summary = m[1] + ', ' + m[2];
 return info;
 }
@@ -440,10 +439,7 @@ info.rows.push(row('qrs.f.msg', wm, { multi: true }));
 }
 info.actions.push(act('qrs.a.openWa', 'wa', { href: href, blank: true, primary: true }));
 info.actions.push(act('qrs.a.call', 'call', { href: 'tel:+' + wn }));
-info.actions.push(act('qrs.a.copyNum', 'copy', { copy: '+' + wn }));
-if (wm) {
-info.actions.push(act('qrs.a.copyMsg', 'copy', { copy: wm }));
-}
+addShare(info, { url: href });
 info.summary = '+' + wn + (wm ? ' - ' + wm.slice(0, 40) : '');
 info.create = { type: 'wa', fill: { 'qp-wanum': wn, 'qp-wamsg': wm } };
 return info;
@@ -455,7 +451,7 @@ info.kind = 'msn';
 info.icon = 'msn';
 info.rows.push(row('qrs.f.user', user, { strong: true }));
 info.actions.push(act('qrs.a.openMsn', 'msn', { href: href, blank: true, primary: true }));
-info.actions.push(act('qrs.a.copy', 'copy', { copy: user }));
+addShare(info, { url: href });
 info.summary = user;
 info.create = { type: 'msn', fill: { 'qp-msn': user } };
 return info;
@@ -466,10 +462,7 @@ info.icon = 'link';
 info.rows.push(row('qrs.f.site', host, { strong: true }));
 info.rows.push(row('qrs.f.link', href, { multi: true }));
 info.actions.push(act('qrs.a.open', 'open', { href: href, blank: true, primary: true }));
-info.actions.push(act('qrs.a.copy', 'copy', { copy: href }));
-if (canShare()) {
-info.actions.push(shareAct({ url: href }));
-}
+addShare(info, { url: href });
 if (url.protocol === 'http:') {
 info.warn = 'qrs.http';
 }
@@ -484,9 +477,9 @@ if (/^\+?[0-9][0-9\s().-]{5,18}[0-9]$/.test(s) && s.replace(/[^0-9]/g, '').lengt
 return phoneInfo(s);
 }
 info.rows.push(row('qrs.f.text', raw, { multi: true, strong: true }));
-info.actions.push(act('qrs.a.copy', 'copy', { copy: raw, primary: true }));
-if (canShare()) {
-info.actions.push(shareAct({ text: raw }));
+addShare(info, { text: raw });
+if (info.actions.length) {
+info.actions[0].primary = true;
 }
 return info;
 }
@@ -501,16 +494,17 @@ G.qrSave(new Blob([vcf], { type: 'text/vcard' }), G.qrFile('contact', 'vcf'));
 }
 }
 function button(a) {
+var cls = 'qs-b ' + (a.text ? 'qs-b--p' : 'qs-b--r') + (a.primary ? ' is-main' : '');
 var node;
 if (a.href) {
-node = el('a', 'g-btn' + (a.primary ? '' : ' g-btn--ghost'));
+node = el('a', cls);
 node.href = a.href;
 if (a.blank) {
 node.target = '_blank';
 node.rel = 'noopener noreferrer';
 }
 } else {
-node = el('button', 'g-btn' + (a.primary ? '' : ' g-btn--ghost'));
+node = el('button', cls);
 node.type = 'button';
 node.addEventListener('click', function () {
 if (a.copy !== undefined) {
@@ -523,7 +517,13 @@ navigator.share(a.share).catch(function () {});
 });
 }
 node.innerHTML = icon(a.icon);
+if (a.text) {
 node.appendChild(i18n(el('span'), a.key));
+} else {
+node.setAttribute('data-i18n-label', a.key);
+node.setAttribute('aria-label', G.t(a.key));
+node.title = G.t(a.key);
+}
 return node;
 }
 function render(info) {
@@ -575,7 +575,7 @@ acts.appendChild(button(a));
 });
 box.appendChild(acts);
 var foot = el('div', 'qs-foot');
-var create = el('button', 'g-btn qs-create');
+var create = el('button', 'qs-b qs-b--p is-main qs-create');
 create.type = 'button';
 create.innerHTML = icon('qr');
 create.appendChild(i18n(el('span'), 'qrs.a.create'));
@@ -584,12 +584,11 @@ if (cb.create) {
 cb.create(info.create);
 }
 });
-var again = el('button', 'g-btn g-btn--ghost');
+var again = el('button', 'qs-b qs-b--p qs-again');
 again.type = 'button';
 again.innerHTML = icon('again');
 again.appendChild(i18n(el('span'), 'qrp.again'));
 again.addEventListener('click', function () {
-box.hidden = true;
 if (cb.again) {
 cb.again();
 }
@@ -685,13 +684,27 @@ if (b) {
 b.setAttribute('aria-pressed', soundOn() ? 'true' : 'false');
 }
 }
-function feedback() {
+function tone(freq, at, dur, type) {
+var osc = audio.createOscillator();
+var gain = audio.createGain();
+var t0 = audio.currentTime + at;
+osc.type = type;
+osc.frequency.value = freq;
+gain.gain.setValueAtTime(.0001, t0);
+gain.gain.exponentialRampToValueAtTime(.1, t0 + .02);
+gain.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+osc.connect(gain);
+gain.connect(audio.destination);
+osc.start(t0);
+osc.stop(t0 + dur + .02);
+}
+function play(kind) {
 if (!soundOn()) {
 return;
 }
 try {
 if (navigator.vibrate) {
-navigator.vibrate(60);
+navigator.vibrate(kind === 'ok' ? 60 : [70, 50, 70]);
 }
 } catch (e) {
 audio = audio;
@@ -705,18 +718,22 @@ audio = audio || new Ctx();
 if (audio.state === 'suspended') {
 audio.resume();
 }
-var osc = audio.createOscillator();
-var gain = audio.createGain();
-osc.type = 'sine';
-osc.frequency.value = 880;
-gain.gain.value = .08;
-osc.connect(gain);
-gain.connect(audio.destination);
-osc.start();
-osc.stop(audio.currentTime + .12);
+if (kind === 'ok') {
+tone(880, 0, .14, 'sine');
+tone(1175, .13, .22, 'sine');
+} else {
+tone(330, 0, .16, 'triangle');
+tone(220, .15, .26, 'triangle');
+}
 } catch (e2) {
 audio = null;
 }
+}
+function feedback() {
+play('ok');
+}
+function fail() {
+play('fail');
 }
 function prime() {
 try {
@@ -772,6 +789,7 @@ document.addEventListener('g:langchange', renderHist);
 G.qrScan = {
 show: show,
 feedback: feedback,
+fail: fail,
 prime: prime,
 analyze: analyze,
 onCreate: function (fn) {

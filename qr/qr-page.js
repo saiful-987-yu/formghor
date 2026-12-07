@@ -961,6 +961,7 @@ var video = $('qp-video');
 video.pause();
 video.srcObject = null;
 $('qp-cam').hidden = true;
+$('qp-cam').classList.remove('is-busy');
 $('qp-torch').hidden = true;
 $('qp-flip').hidden = true;
 $('qp-torch').setAttribute('aria-pressed', 'false');
@@ -1018,12 +1019,14 @@ setStatus('qrp.starting');
 loadLib(function (ok) {
 if (!ok) {
 scan.busy = false;
+$('qp-cam').classList.remove('is-busy');
 setStatus('qrp.libFail');
 return;
 }
 navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: scan.facing } }, audio: false }).then(function (stream) {
 scan.busy = false;
 scan.stream = stream;
+$('qp-cam').classList.remove('is-busy');
 var video = $('qp-video');
 video.srcObject = stream;
 video.setAttribute('playsinline', 'true');
@@ -1059,6 +1062,10 @@ setStatus('qrs.hint');
 tick();
 }).catch(function (err) {
 scan.busy = false;
+$('qp-cam').classList.remove('is-busy');
+if (!scan.stream) {
+stopCamera();
+}
 setStatus(err && err.name === 'NotAllowedError' ? 'qrp.denied' : 'qrp.camFail');
 });
 });
@@ -1075,9 +1082,29 @@ $('qp-torch').setAttribute('aria-pressed', next ? 'true' : 'false');
 toast(G.t('qrs.torchFail'));
 });
 }
+function stopStream() {
+window.clearTimeout(scan.timer);
+window.clearTimeout(scan.hint);
+scan.timer = 0;
+scan.hint = 0;
+if (scan.stream) {
+var tracks = scan.stream.getTracks();
+for (var i = 0; i < tracks.length; i++) {
+tracks[i].stop();
+}
+scan.stream = null;
+}
+scan.track = null;
+scan.torch = false;
+$('qp-torch').setAttribute('aria-pressed', 'false');
+}
 function flipCamera() {
+if (scan.busy || !scan.stream) {
+return;
+}
 scan.facing = scan.facing === 'environment' ? 'user' : 'environment';
-stopCamera();
+stopStream();
+$('qp-cam').classList.add('is-busy');
 startCamera();
 }
 function pasteImage() {
@@ -1215,6 +1242,9 @@ setStatus('qrp.found');
 showResult(text);
 } else {
 setStatus('qrp.noQr');
+if (G.qrScan) {
+G.qrScan.fail();
+}
 }
 };
 img.onerror = function () {
@@ -1382,7 +1412,12 @@ toast(G.t('qrs.noImg'));
 });
 if (G.qrScan) {
 G.qrScan.onCreate(fillAndGo);
-G.qrScan.onAgain(startCamera);
+G.qrScan.onAgain(function () {
+var ctl = $('qp-ctl');
+if (ctl && ctl.scrollIntoView) {
+ctl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+});
 }
 document.addEventListener('visibilitychange', function () {
 if (document.hidden) {
