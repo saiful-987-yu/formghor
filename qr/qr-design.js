@@ -29,7 +29,9 @@ var LOGOS = [
 { id: 'heart', key: 'qrp.d.l.heart', bg: '#EC4899', g: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>' },
 { id: 'globe', key: 'qrp.d.l.globe', bg: '#0891B2', g: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>' },
 { id: 'cart', key: 'qrp.d.l.cart', bg: '#EA580C', g: '<path d="M3 4h2.5l2.2 11h10l2-8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>' },
-{ id: 'home', key: 'qrp.d.l.home', bg: '#65A30D', g: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>' }
+{ id: 'home', key: 'qrp.d.l.home', bg: '#65A30D', g: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>' },
+{ id: 'rainbow', key: 'qrp.d.l.rainbow', bg: '#FF5E62', rainbow: true, g: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="2.4"/>' },
+{ id: 'scanme', key: 'qrp.d.l.scanme', bg: '#121212', textMode: true, g: '' }
 ];
 var DEF = {
 frame: 0, ftext: 'Scan me!', cText: '#000000', cFrame: '#000000', cFbg: '#ffffff',
@@ -240,6 +242,24 @@ return rr(x, y, 3, 3, [0, 0, 0, 0]);
 function logoDia(n) {
 return Math.max(5, Math.round(n * .2));
 }
+function logoItem(id) {
+for (var i = 0; i < LOGOS.length; i++) {
+if (LOGOS[i].id === id) {
+return LOGOS[i];
+}
+}
+return null;
+}
+function isText(id) {
+var it = logoItem(id);
+return !!(it && it.textMode);
+}
+function rainbowDefs(id) {
+return '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff512f"/><stop offset=".35" stop-color="#f9d423"/><stop offset=".68" stop-color="#22c55e"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>';
+}
+function scanText(cx, cy, ld, color) {
+return '<text x="' + n2(cx) + '" y="' + n2(cy - ld * .06) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="' + n2(ld * .3) + '" fill="' + color + '" textLength="' + n2(ld * .74) + '" lengthAdjust="spacingAndGlyphs">SCAN</text><text x="' + n2(cx) + '" y="' + n2(cy + ld * .3) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="' + n2(ld * .3) + '" fill="' + color + '" textLength="' + n2(ld * .4) + '" lengthAdjust="spacingAndGlyphs">ME</text>';
+}
 function logoOn() {
 return D.logo === 'upload' ? !!D.upload : !!D.logo;
 }
@@ -259,7 +279,14 @@ return '<rect x="' + n2(cx - ld / 2) + '" y="' + n2(cx - ld / 2) + '" width="' +
 }
 for (i = 0; i < LOGOS.length; i++) {
 if (LOGOS[i].id === d.logo) {
-return '<circle cx="' + cx + '" cy="' + cx + '" r="' + n2(ld / 2) + '" fill="' + d.lbg + '"/>' + glyph(LOGOS[i].g, d.lfg, ld * .62, cx, cx, LOGOS[i], d.lbg);
+var it = LOGOS[i];
+if (it.textMode) {
+return '<rect x="' + n2(cx - ld / 2) + '" y="' + n2(cx - ld / 2) + '" width="' + ld + '" height="' + ld + '" rx="' + n2(ld * .2) + '" fill="' + d.lbg + '"/>' + scanText(cx, cx, ld, d.lfg);
+}
+if (it.rainbow) {
+return rainbowDefs('qpgq') + '<circle cx="' + cx + '" cy="' + cx + '" r="' + n2(ld / 2) + '" fill="url(#qpgq)"/>' + glyph(it.g, d.lfg, ld * .62, cx, cx, it, d.lbg);
+}
+return '<circle cx="' + cx + '" cy="' + cx + '" r="' + n2(ld / 2) + '" fill="' + d.lbg + '"/>' + glyph(it.g, d.lfg, ld * .62, cx, cx, it, d.lbg);
 }
 }
 return '';
@@ -268,7 +295,7 @@ function qrBody(m, d, useLogo) {
 var n = m.length;
 var cx = n / 2;
 var ld = logoDia(n);
-var square = d.logo === 'upload';
+var square = d.logo === 'upload' || isText(d.logo);
 function skip(mx, my) {
 if ((mx < 7 && my < 7) || (mx >= n - 7 && my < 7) || (mx < 7 && my >= n - 7)) {
 return true;
@@ -462,6 +489,12 @@ function centerThumb(i) {
 return '<svg viewBox="-.5 -.5 4 4" aria-hidden="true"><path fill="currentColor" d="' + centerPath(0, 0, i) + '"/></svg>';
 }
 function logoThumb(item) {
+if (item.textMode) {
+return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="' + item.bg + '"/>' + scanText(12, 12, 22, '#ffffff') + '</svg>';
+}
+if (item.rainbow) {
+return '<svg viewBox="0 0 24 24" aria-hidden="true">' + rainbowDefs('qpgt') + '<circle cx="12" cy="12" r="12" fill="url(#qpgt)"/>' + glyph(item.g, '#ffffff', 14, 12, 12, item, item.bg) + '</svg>';
+}
 return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="' + item.bg + '"/>' + glyph(item.g, '#ffffff', 14, 12, 12, item, item.bg) + '</svg>';
 }
 function optLabel(i) {
@@ -614,7 +647,9 @@ for (var j = 0; j < items.length; j++) {
 items[j].setAttribute('aria-pressed', items[j].getAttribute('data-logo') === D.logo ? 'true' : 'false');
 }
 $('qp-lopts').hidden = !D.logo;
+var cur = logoItem(D.logo);
 colorNodes.lfg.wrap.hidden = D.logo === 'upload';
+colorNodes.lbg.wrap.hidden = !!(cur && cur.rainbow);
 if (D.logo === 'upload') {
 colorNodes.lbg.wrap.firstChild.setAttribute('data-i18n', 'qrp.d.ubg');
 } else {

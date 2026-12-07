@@ -1257,6 +1257,12 @@ img.src = url;
 G.qrCopy = copyText;
 function showTab(name) {
 var make = name === 'make';
+try {
+var hash = window.location.hash || '';
+window.history.replaceState(null, '', window.location.pathname + (make ? '' : '?scan=1') + hash);
+} catch (e) {
+make = make;
+}
 $('qp-make').hidden = !make;
 $('qp-scan').hidden = make;
 $('qp-tabs').setAttribute('data-on', make ? 'make' : 'scan');
@@ -1454,6 +1460,42 @@ G.qrDesign.onChange(update);
 addTools();
 applyPlaceholders();
 setType('text');
+var deferred = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+e.preventDefault();
+deferred = e;
+});
+window.addEventListener('appinstalled', function () {
+deferred = null;
+});
+$('qp-inst').addEventListener('click', function () {
+if (deferred) {
+var ev = deferred;
+deferred = null;
+ev.prompt();
+return;
+}
+if (!(G.modal && G.modal.open)) {
+return;
+}
+G.modal.open({
+title: G.t('qrs.inst'),
+build: function (body) {
+var list = document.createElement('ol');
+list.className = 'qp-steps';
+['qrs.inst.a', 'qrs.inst.i', 'qrs.inst.n'].forEach(function (key) {
+var li = document.createElement('li');
+li.textContent = G.t(key);
+list.appendChild(li);
+});
+body.appendChild(list);
+}
+});
+});
+if (/(?:^|[?&])scan=1(?:&|$)/.test(window.location.search)) {
+showTab('scan');
+window.setTimeout(startCamera, 300);
+}
 }
 G.pageTitle = function () {
 return G.t('qrp.title') + ' - ' + G.t('site.name');

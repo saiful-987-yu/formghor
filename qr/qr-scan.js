@@ -779,8 +779,15 @@ prime();
 var clear = $('qp-hist-clear');
 if (clear) {
 clear.addEventListener('click', function () {
+var go = function () {
 saveHist([]);
 renderHist();
+};
+if (G.modal && G.modal.confirm) {
+G.modal.confirm({ title: G.t('cf.histClear.t'), text: G.t('cf.histClear.x'), onYes: go });
+} else {
+go();
+}
 });
 }
 renderHist();

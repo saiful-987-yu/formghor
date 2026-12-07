@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="আবেদনপত্র থেকে সিভি, সব ধরনের ফর্ম অনলাইনে পূরণ করুন, তথ্য ও ছবি বসান, তারপর সরাসরি A4 কাগজে প্রিন্ট করুন।">
 <meta name="twitter:image" content="https://saiful-987-yu.github.io/formghor/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="manifest" href="qr.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -51,14 +51,11 @@
 <div class="g-wrap g-page-head">
 <nav class="g-crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="../index.html" data-i18n="crumb.home">হোম</a></li>
-<li aria-current="page" data-i18n="menu.qr">QR টুল</li>
+<li aria-current="page"><h1 class="qp-title" data-i18n="menu.qr">QR টুল</h1></li>
 </ol></nav>
 </div>
 <div class="g-wrap">
 <section class="g-section" id="g-qr">
-<div class="g-titlerow">
-<h1 class="g-section-title" data-i18n="qrp.title">QR কোড টুল</h1>
-</div>
 <p class="g-section-sub" data-i18n="qrp.sub">লেখা বা লিংক থেকে QR বানান, ছবি, PDF বা বারকোড নামান, অথবা ক্যামেরায় QR স্ক্যান করুন।</p>
 <div class="qp-tabrow">
 <div class="qp-tabs" id="qp-tabs" role="group" data-on="make">
@@ -225,6 +222,7 @@
 <ul class="qs-list" id="qp-hist-list"></ul>
 <p class="qs-note" data-i18n="qrs.histNote">শুধু এই ব্রাউজারে সেভ থাকে।</p>
 </section>
+<button class="qp-inst" id="qp-inst" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM12 10v6M9 13h6"/></svg><span data-i18n="qrs.inst">হোম স্ক্রিনে শর্টকাট যোগ করুন</span></button>
 </div>
 </div>
 </section>
@@ -234,6 +232,7 @@
 <script src="../core/i18n.js"></script>
 <script src="../core/global.js"></script>
 <script src="../core/config.js"></script>
+<script src="../core/modal.js"></script>
 <script src="../core/profile.js"></script>
 <script src="../core/footer.js"></script>
 <script src="../core/qr.js"></script>

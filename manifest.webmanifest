@@ -29,5 +29,33 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "QR স্ক্যান",
+      "short_name": "QR স্ক্যান",
+      "description": "ক্যামেরা চালিয়ে সরাসরি QR স্ক্যান করুন",
+      "url": "qr/index.html?scan=1",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "QR তৈরি",
+      "short_name": "QR তৈরি",
+      "description": "নতুন QR কোড তৈরি করুন",
+      "url": "qr/index.html",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
