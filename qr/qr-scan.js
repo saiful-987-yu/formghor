@@ -684,15 +684,16 @@ if (b) {
 b.setAttribute('aria-pressed', soundOn() ? 'true' : 'false');
 }
 }
-function tone(freq, at, dur, type) {
+function tone(freq, at, dur) {
 var osc = audio.createOscillator();
 var gain = audio.createGain();
 var t0 = audio.currentTime + at;
-osc.type = type;
+osc.type = 'sine';
 osc.frequency.value = freq;
-gain.gain.setValueAtTime(.0001, t0);
-gain.gain.exponentialRampToValueAtTime(.1, t0 + .02);
-gain.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+gain.gain.setValueAtTime(0, t0);
+gain.gain.linearRampToValueAtTime(1, t0 + .006);
+gain.gain.setValueAtTime(1, t0 + dur - .012);
+gain.gain.linearRampToValueAtTime(0, t0 + dur);
 osc.connect(gain);
 gain.connect(audio.destination);
 osc.start(t0);
@@ -719,11 +720,10 @@ if (audio.state === 'suspended') {
 audio.resume();
 }
 if (kind === 'ok') {
-tone(880, 0, .14, 'sine');
-tone(1175, .13, .22, 'sine');
+tone(880, 0, .12);
 } else {
-tone(330, 0, .16, 'triangle');
-tone(220, .15, .26, 'triangle');
+tone(880, 0, .14);
+tone(1175, .13, .22);
 }
 } catch (e2) {
 audio = null;

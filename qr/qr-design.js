@@ -1,9 +1,10 @@
 (function () {
 var G = window.G = window.G || {};
 var FONT = 'system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", "Kalpurush", "Nirmala UI", Roboto, sans-serif';
-var OUTER = [[0, 0, 0, 0], [1, 1, 1, 1], [.45, .45, .45, .45], [1, 0, 1, 0], [0, 1, 0, 1], [.9, 0, 0, 0]];
-var INNER_COUNT = 7;
-var SHAPE_COUNT = 6;
+var OUTER = [[0, 0, 0, 0], [1, 1, 1, 1], [.45, .45, .45, .45], [1, 0, 1, 0], [0, 1, 0, 1], [.9, 0, 0, 0], [1, 1, 0, 1]];
+var OUTER_COUNT = 8;
+var INNER_COUNT = 12;
+var SHAPE_COUNT = 8;
 var FRAME_TEXT = { 1: '#000000', 2: '#ffffff', 3: '#ffffff' };
 var LOGOS = [
 { id: 'whatsapp', key: 'WhatsApp', bg: '#25D366', g: '<path d="M20 11.5A8 8 0 0 1 8.3 18.6L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/><path d="M9.2 8.8c0 3 2.2 5.2 5.2 5.2l.9-1.4-1.9-1-.8.7a3.6 3.6 0 0 1-1.7-1.7l.7-.8-1-1.9z"/>' },
@@ -15,7 +16,20 @@ var LOGOS = [
 { id: 'email', key: 'qrp.d.l.email', bg: '#E11D48', g: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
 { id: 'wifi', key: 'WiFi', bg: '#0D9488', g: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>' },
 { id: 'location', key: 'qrp.d.l.location', bg: '#DC2626', g: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>' },
-{ id: 'contact', key: 'qrp.d.l.contact', bg: '#2563EB', g: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/>' }
+{ id: 'contact', key: 'qrp.d.l.contact', bg: '#2563EB', g: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/>' },
+{ id: 'person', key: 'qrp.d.l.person', bg: '#6366F1', g: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>' },
+{ id: 'group', key: 'qrp.d.l.group', bg: '#0EA5E9', g: '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 14.7c2.9 0 5 1.7 5 4.8"/>' },
+{ id: 'doc', key: 'qrp.d.l.doc', bg: '#475569', g: '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>' },
+{ id: 'formghor', key: 'FormGhor', bg: '#121212', fillMode: true, g: '<path d="M6 3.5A1.5 1.5 0 0 1 7.5 2H14l5.5 5.5v13A1.5 1.5 0 0 1 18 22H7.5A1.5 1.5 0 0 1 6 20.5z"/><path d="M14 2v4.5a1 1 0 0 0 1 1h4.5z" fill="__BG__" opacity=".22"/><path d="M9 12.5h7M9 16h7M9 19.2h4.5" stroke="__BG__" stroke-width="1.8" stroke-linecap="round"/>' },
+{ id: 'book', key: 'qrp.d.l.book', bg: '#F97316', g: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>' },
+{ id: 'edu', key: 'qrp.d.l.edu', bg: '#9333EA', g: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>' },
+{ id: 'card', key: 'qrp.d.l.card', bg: '#14B8A6', g: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>' },
+{ id: 'wallet', key: 'qrp.d.l.wallet', bg: '#CA8A04', g: '<path d="M4 8a2 2 0 0 1 2-2h11v3"/><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M16 13.5h4"/>' },
+{ id: 'star', key: 'qrp.d.l.star', bg: '#EAB308', g: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>' },
+{ id: 'heart', key: 'qrp.d.l.heart', bg: '#EC4899', g: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>' },
+{ id: 'globe', key: 'qrp.d.l.globe', bg: '#0891B2', g: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>' },
+{ id: 'cart', key: 'qrp.d.l.cart', bg: '#EA580C', g: '<path d="M3 4h2.5l2.2 11h10l2-8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>' },
+{ id: 'home', key: 'qrp.d.l.home', bg: '#65A30D', g: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>' }
 ];
 var DEF = {
 frame: 0, ftext: 'Scan me!', cText: '#000000', cFrame: '#000000', cFbg: '#ffffff',
@@ -66,6 +80,32 @@ return d + 'Z';
 }
 function circle(cx, cy, r) {
 return 'M' + n2(cx - r) + ',' + n2(cy) + 'a' + n2(r) + ',' + n2(r) + ' 0 1,0 ' + n2(r * 2) + ',0a' + n2(r) + ',' + n2(r) + ' 0 1,0 ' + n2(-r * 2) + ',0Z';
+}
+function heartAt(x, y, s) {
+function P(a, b) {
+return n2(x + a * s) + ',' + n2(y + b * s);
+}
+return 'M' + P(.5, .95) + 'C' + P(.5, .95) + ' ' + P(.02, .64) + ' ' + P(.02, .32) + 'C' + P(.02, .14) + ' ' + P(.16, .03) + ' ' + P(.31, .03) + 'C' + P(.41, .03) + ' ' + P(.47, .09) + ' ' + P(.5, .17) + 'C' + P(.53, .09) + ' ' + P(.59, .03) + ' ' + P(.69, .03) + 'C' + P(.84, .03) + ' ' + P(.98, .14) + ' ' + P(.98, .32) + 'C' + P(.98, .64) + ' ' + P(.5, .95) + ' ' + P(.5, .95) + 'Z';
+}
+function starAt(cx, cy, ro, ri, k) {
+var d = '';
+for (var i = 0; i < k * 2; i++) {
+var ang = -Math.PI / 2 + i * Math.PI / k;
+var rad = i % 2 ? ri : ro;
+d += (i ? 'L' : 'M') + n2(cx + rad * Math.cos(ang)) + ',' + n2(cy + rad * Math.sin(ang));
+}
+return d + 'Z';
+}
+function polyAt(cx, cy, r, k) {
+var d = '';
+for (var i = 0; i < k; i++) {
+var ang = -Math.PI / 2 + i * 2 * Math.PI / k;
+d += (i ? 'L' : 'M') + n2(cx + r * Math.cos(ang)) + ',' + n2(cy + r * Math.sin(ang));
+}
+return d + 'Z';
+}
+function chamfer(x, y, s, c) {
+return 'M' + n2(x + c) + ',' + n2(y) + 'H' + n2(x + s - c) + 'L' + n2(x + s) + ',' + n2(y + c) + 'V' + n2(y + s - c) + 'L' + n2(x + s - c) + ',' + n2(y + s) + 'H' + n2(x + c) + 'L' + n2(x) + ',' + n2(y + s - c) + 'V' + n2(y + c) + 'Z';
 }
 function modulesPath(m, style, skip) {
 var n = m.length;
@@ -131,6 +171,10 @@ if (style === 1) {
 d += rr(x, y, 1, 1, [.4, .4, .4, .4]);
 } else if (style === 2) {
 d += circle(x + .5, y + .5, .47);
+} else if (style === 6) {
+d += heartAt(x, y, 1);
+} else if (style === 7) {
+d += starAt(x + .5, y + .54, .6, .3, 5);
 } else {
 d += rr(x, y, 1, 1, [.5, 0, .5, 0]);
 }
@@ -140,6 +184,9 @@ d += rr(x, y, 1, 1, [.5, 0, .5, 0]);
 return d;
 }
 function ringPath(x, y, style) {
+if (style === 7) {
+return chamfer(x, y, 7, 1.6) + chamfer(x + 1, y + 1, 5, .9);
+}
 var f = OUTER[style];
 var o = [f[0] * 3.5, f[1] * 3.5, f[2] * 3.5, f[3] * 3.5];
 var i = [Math.max(0, o[0] - 1), Math.max(0, o[1] - 1), Math.max(0, o[2] - 1), Math.max(0, o[3] - 1)];
@@ -173,6 +220,21 @@ d += (i ? 'L' : 'M') + n2(cx + rad * Math.cos(ang)) + ',' + n2(cy + rad * Math.s
 }
 return d + 'Z';
 }
+if (style === 7) {
+return heartAt(x + .08, y + .02, 2.84);
+}
+if (style === 8) {
+return 'M' + n2(x + .6) + ',' + n2(y) + 'H' + n2(x + 2.4) + 'V' + n2(y + .6) + 'H' + n2(x + 3) + 'V' + n2(y + 2.4) + 'H' + n2(x + 2.4) + 'V' + n2(y + 3) + 'H' + n2(x + .6) + 'V' + n2(y + 2.4) + 'H' + n2(x) + 'V' + n2(y + .6) + 'H' + n2(x + .6) + 'Z';
+}
+if (style === 9) {
+return polyAt(cx, cy, 1.7, 6);
+}
+if (style === 10) {
+return starAt(cx, cy, 1.95, 1.2, 4);
+}
+if (style === 11) {
+return chamfer(x, y, 3, .8);
+}
 return rr(x, y, 3, 3, [0, 0, 0, 0]);
 }
 function logoDia(n) {
@@ -181,9 +243,12 @@ return Math.max(5, Math.round(n * .2));
 function logoOn() {
 return D.logo === 'upload' ? !!D.upload : !!D.logo;
 }
-function glyph(g, color, size, cx, cy) {
+function glyph(g, color, size, cx, cy, item, plate) {
 var s = size / 24;
-return '<g transform="translate(' + n2(cx - 12 * s) + ' ' + n2(cy - 12 * s) + ') scale(' + n2(s * 1000) / 1000 + ')" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + g + '</g>';
+var fillMode = item && item.fillMode;
+var body = fillMode ? g.replace(/__BG__/g, plate) : g;
+var style = fillMode ? 'fill="' + color + '" stroke="none"' : 'fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+return '<g transform="translate(' + n2(cx - 12 * s) + ' ' + n2(cy - 12 * s) + ') scale(' + n2(s * 1000) / 1000 + ')" ' + style + '>' + body + '</g>';
 }
 function logoMarkup(n, d) {
 var cx = n / 2;
@@ -194,7 +259,7 @@ return '<rect x="' + n2(cx - ld / 2) + '" y="' + n2(cx - ld / 2) + '" width="' +
 }
 for (i = 0; i < LOGOS.length; i++) {
 if (LOGOS[i].id === d.logo) {
-return '<circle cx="' + cx + '" cy="' + cx + '" r="' + n2(ld / 2) + '" fill="' + d.lbg + '"/>' + glyph(LOGOS[i].g, d.lfg, ld * .62, cx, cx);
+return '<circle cx="' + cx + '" cy="' + cx + '" r="' + n2(ld / 2) + '" fill="' + d.lbg + '"/>' + glyph(LOGOS[i].g, d.lfg, ld * .62, cx, cx, LOGOS[i], d.lbg);
 }
 }
 return '';
@@ -397,7 +462,7 @@ function centerThumb(i) {
 return '<svg viewBox="-.5 -.5 4 4" aria-hidden="true"><path fill="currentColor" d="' + centerPath(0, 0, i) + '"/></svg>';
 }
 function logoThumb(item) {
-return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="' + item.bg + '"/>' + glyph(item.g, '#ffffff', 14, 12, 12) + '</svg>';
+return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="' + item.bg + '"/>' + glyph(item.g, '#ffffff', 14, 12, 12, item, item.bg) + '</svg>';
 }
 function optLabel(i) {
 return G.t('qrp.d.opt') + ' ' + (i + 1);
@@ -511,7 +576,7 @@ changed();
 }));
 })(i);
 }
-for (i = 0; i < OUTER.length; i++) {
+for (i = 0; i < OUTER_COUNT; i++) {
 (function (n) {
 outersEl.appendChild(tile(ringThumb(n), n === 0, optLabel(n), function () {
 D.outer = n;
@@ -558,6 +623,9 @@ colorNodes.lbg.wrap.firstChild.setAttribute('data-i18n', 'qrp.d.lbg');
 colorNodes.lbg.wrap.firstChild.textContent = G.t(D.logo === 'upload' ? 'qrp.d.ubg' : 'qrp.d.lbg');
 changed();
 }
+function layoutLogos() {
+logosEl.style.gridTemplateColumns = 'repeat(' + Math.ceil(logosEl.children.length / 2) + ', 64px)';
+}
 var noLogo = tile(NONE_ICON, true, G.t('qrp.d.none'), function () {
 D.logo = '';
 afterLogo();
@@ -579,6 +647,7 @@ logosEl.appendChild(t);
 for (i = 0; i < LOGOS.length; i++) {
 addLogo(LOGOS[i]);
 }
+layoutLogos();
 function addUploadTile() {
 var old = logosEl.querySelector('[data-logo="upload"]');
 if (old) {
@@ -590,8 +659,9 @@ afterLogo();
 });
 t.setAttribute('data-logo', 'upload');
 t.classList.add('qp-opt--img');
-logosEl.appendChild(t);
-logosEl.scrollLeft = logosEl.scrollWidth;
+logosEl.insertBefore(t, noLogo.nextSibling);
+logosEl.scrollLeft = 0;
+layoutLogos();
 }
 function toast(key) {
 if (G.qrToast) {

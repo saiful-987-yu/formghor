@@ -1371,7 +1371,13 @@ readFile(file);
 });
 $('qp-torch').addEventListener('click', toggleTorch);
 $('qp-flip').addEventListener('click', flipCamera);
-$('qp-paste').addEventListener('click', pasteImage);
+$('qp-dz').addEventListener('click', pasteImage);
+$('qp-dz').addEventListener('keydown', function (e) {
+if (e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+pasteImage();
+}
+});
 document.addEventListener('paste', function (e) {
 if ($('qp-scan').hidden) {
 return;
