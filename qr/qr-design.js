@@ -5,7 +5,23 @@ var OUTER = [[0, 0, 0, 0], [1, 1, 1, 1], [.45, .45, .45, .45], [1, 0, 1, 0], [0,
 var OUTER_COUNT = 8;
 var INNER_COUNT = 12;
 var SHAPE_COUNT = 8;
-var FRAME_TEXT = { 1: '#000000', 2: '#ffffff', 3: '#ffffff' };
+var FRAME_COUNT = 11;
+var FRAME_META = {
+1: { cText: '#000000' },
+2: { cText: '#ffffff' },
+3: { cText: '#ffffff' },
+4: { cText: '#000000' },
+5: { cText: '#ffffff' },
+6: { cText: '#ffffff' },
+7: { cText: '#ffffff' },
+8: { cText: '#ffffff' },
+9: { cText: '#000000' },
+10: { cText: '#000000', noText: true },
+11: { cText: '#3a2622', cFrame: '#ea6b5a', noText: true }
+};
+function metaFor(n) {
+return FRAME_META[n] || { cText: '#000000' };
+}
 var LOGOS = [
 { id: 'whatsapp', key: 'WhatsApp', bg: '#25D366', g: '<path d="M20 11.5A8 8 0 0 1 8.3 18.6L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/><path d="M9.2 8.8c0 3 2.2 5.2 5.2 5.2l.9-1.4-1.9-1-.8.7a3.6 3.6 0 0 1-1.7-1.7l.7-.8-1-1.9z"/>' },
 { id: 'messenger', key: 'Messenger', bg: '#0084FF', g: '<path d="M12 3C7 3 3 6.6 3 11.2c0 2.6 1.3 4.8 3.3 6.3V21l3-1.7c.9.3 1.8.4 2.7.4 5 0 9-3.6 9-8.2S17 3 12 3z"/><path d="M7 13l3.5-3.5 2.5 2 3.5-3.5"/>' },
@@ -351,6 +367,184 @@ return '';
 var fit = text.length * size * .56 > maxW ? ' textLength="' + maxW + '" lengthAdjust="spacingAndGlyphs"' : '';
 return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="' + esc(FONT) + '" font-size="' + size + '" font-weight="700" fill="' + color + '"' + fit + '>' + esc(text) + '</text>';
 }
+function grayAttr(d) {
+return 'fill="' + d.cFrame + '" fill-opacity=".62"';
+}
+function rngOf(seed) {
+return function () {
+seed = seed + 0x6D2B79F5 | 0;
+var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+return ((t ^ t >>> 14) >>> 0) / 4294967296;
+};
+}
+function seedOf(m) {
+var s = 7;
+for (var y = 0; y < m.length; y++) {
+for (var x = 0; x < m.length; x++) {
+if (m[y][x]) {
+s = (s * 31 + y * 131 + x * 17 + 1) | 0;
+}
+}
+}
+return s;
+}
+function petals(cx, cy, r, count, color, op, rot) {
+var out = '';
+for (var i = 0; i < count; i++) {
+out += '<ellipse cx="' + n2(cx) + '" cy="' + n2(cy - r * .62) + '" rx="' + n2(r * .22) + '" ry="' + n2(r * .62) + '" transform="rotate(' + n2(rot + i * 360 / count) + ' ' + n2(cx) + ' ' + n2(cy) + ')" fill="' + color + '" fill-opacity="' + op + '"/>';
+}
+return out;
+}
+function daisy(cx, cy, r, d, stem) {
+return petals(cx, cy, r, 10, d.cFrame, .55, 0) + petals(cx, cy, r * .75, 8, d.cFrame, .9, 22) + '<circle cx="' + n2(cx) + '" cy="' + n2(cy) + '" r="' + n2(r * .16) + '" fill="' + stem + '"/>';
+}
+function tulip(cx, cy, s, rot, d, stem) {
+var o = '<g transform="translate(' + n2(cx) + ' ' + n2(cy) + ') rotate(' + rot + ') scale(' + s + ')">';
+o += '<path d="M0 0C-4 60-2 120 18 190" fill="none" stroke="' + stem + '" stroke-width="7" stroke-linecap="round"/>';
+o += '<path d="M-34 -62C-40 -20-18 8 0 8C18 8 40 -20 34 -62C20 -46 14 -52 0 -70C-14 -52-20 -46-34 -62Z" fill="' + d.cFrame + '"/>';
+o += '<path d="M-6 -66C-26 -40-22 -6 0 8C14 -10 14 -42-6 -66Z" fill="' + d.cFrame + '" fill-opacity=".38"/>';
+o += '<path d="M0 8c-3 6-6 10-6 14 4 3 10 2 14-2z" fill="' + stem + '"/></g>';
+return o;
+}
+function branch(cx, cy, len, rot, d, stem) {
+var o = '<g transform="translate(' + n2(cx) + ' ' + n2(cy) + ') rotate(' + rot + ')">';
+o += '<path d="M0 0C' + n2(len * .3) + ' -' + n2(len * .12) + ' ' + n2(len * .7) + ' -' + n2(len * .12) + ' ' + n2(len) + ' 0" fill="none" stroke="' + stem + '" stroke-width="5" stroke-linecap="round"/>';
+for (var i = 1; i <= 4; i++) {
+var x = len * i / 5;
+var y = -len * .09 * Math.sin(Math.PI * i / 5);
+o += '<ellipse cx="' + n2(x) + '" cy="' + n2(y - 14) + '" rx="8" ry="20" transform="rotate(-28 ' + n2(x) + ' ' + n2(y) + ')" fill="' + d.cFrame + '" fill-opacity=".5"/>';
+o += '<ellipse cx="' + n2(x + 6) + '" cy="' + n2(y + 15) + '" rx="8" ry="19" transform="rotate(30 ' + n2(x) + ' ' + n2(y) + ')" fill="' + d.cFrame + '" fill-opacity=".5"/>';
+}
+return o + '</g>';
+}
+function extraFrame(m, d, useLogo) {
+var f = d.frame;
+var ft = d.ftext;
+var cf = d.cFrame;
+var gr = grayAttr(d);
+var p = '';
+var W = 700;
+var H = 860;
+var i;
+if (f === 4) {
+W = 640;
+H = 880;
+p += '<rect width="640" height="880" fill="' + d.cFbg + '"/>';
+p += label(ft, 320, 80, 50, d.cText, 460);
+p += '<path d="M0 720L96 692L132 806L0 868Z" ' + gr + '/>';
+p += '<path d="M104 706L196 692C262 676 336 660 412 654C470 649 522 650 546 672C562 688 552 708 526 712C494 718 456 720 428 726C402 731 386 748 360 762C328 780 284 794 246 782C226 776 214 768 204 756Z" fill="' + d.cFbg + '" stroke="' + cf + '" stroke-width="12" stroke-linejoin="round"/>';
+p += '<path d="M322 722C354 712 394 708 432 714" fill="none" stroke="' + cf + '" stroke-width="12" stroke-linecap="round"/><path d="M262 752C290 744 318 736 342 726" fill="none" stroke="' + cf + '" stroke-width="10" stroke-linecap="round"/>';
+p += '<rect x="96" y="124" width="448" height="420" rx="28" fill="' + d.bg + '" stroke="' + cf + '" stroke-width="18"/>';
+p += qrGroup(m, d, 155, 166, 330, useLogo);
+p += '<rect x="50" y="552" width="540" height="24" rx="12" ' + gr + '/>';
+p += '<path d="M104 580H536C536 640 478 680 416 680H224C162 680 104 640 104 580Z" fill="' + cf + '"/>';
+} else if (f === 5) {
+W = 700;
+H = 880;
+p += '<rect width="700" height="880" fill="' + d.cFbg + '"/>';
+var sl = [[170, 112, 250, 62], [335, 102, 400, 52], [452, 72, 472, 62], [540, 118, 625, 58], [70, 285, 145, 228], [82, 306, 122, 276], [605, 280, 675, 238], [620, 304, 652, 286], [68, 505, 135, 458], [90, 526, 116, 508], [610, 510, 676, 464], [86, 646, 122, 618], [610, 656, 662, 624], [70, 726, 130, 694], [600, 750, 662, 708], [190, 812, 252, 768], [322, 832, 382, 796], [424, 812, 456, 800]];
+for (i = 0; i < sl.length; i++) {
+p += '<path d="M' + sl[i][0] + ' ' + sl[i][1] + 'L' + sl[i][2] + ' ' + sl[i][3] + '" stroke="' + cf + '" stroke-width="10" stroke-linecap="round" fill="none"/>';
+}
+p += '<rect x="120" y="96" width="460" height="690" rx="26" fill="' + cf + '"/>';
+p += '<rect x="148" y="124" width="404" height="470" rx="6" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 180, 156, 340, useLogo);
+p += label(ft, 350, 702, 52, d.cText, 380);
+} else if (f === 6) {
+W = 700;
+H = 900;
+p += '<rect width="700" height="900" fill="' + d.cFbg + '"/>';
+p += '<rect x="100" y="236" width="500" height="620" rx="24" fill="' + cf + '"/>';
+p += '<rect x="124" y="262" width="452" height="470" rx="6" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 170, 292, 360, useLogo);
+p += label(ft, 350, 800, 52, d.cText, 400);
+p += '<path d="M42 176H658L616 228L658 280H42L84 228Z" ' + gr + '/>';
+var loop = '<path d="M350 212C312 130 232 94 202 130C176 162 206 224 284 246C318 255 340 240 350 224Z" fill="' + cf + '" stroke="' + d.cFbg + '" stroke-width="4"/><path d="M332 198C302 152 252 132 234 150C220 166 242 198 288 212C314 220 328 212 334 202Z" ' + gr + '/>';
+p += '<g transform="translate(350 222) scale(1.4) translate(-350 -222)">' + loop + '<g transform="translate(700 0) scale(-1 1)">' + loop + '</g></g>';
+p += '<rect x="312" y="160" width="76" height="96" rx="22" ' + gr + ' stroke="' + cf + '" stroke-width="10"/>';
+} else if (f === 7) {
+W = 800;
+H = 780;
+p += '<rect width="800" height="780" fill="' + d.cFbg + '"/>';
+p += '<path d="M40 430H210V574H40L96 502Z" ' + gr + '/><path d="M760 430H590V574H760L704 502Z" ' + gr + '/>';
+p += '<rect x="160" y="500" width="480" height="200" rx="38" fill="' + cf + '"/>';
+p += '<rect x="196" y="100" width="408" height="500" rx="22" fill="' + cf + '"/>';
+p += '<rect x="218" y="122" width="364" height="420" rx="6" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 250, 150, 300, useLogo);
+p += label(ft, 400, 652, 50, d.cText, 380);
+} else if (f === 8) {
+W = 700;
+H = 880;
+p += '<rect width="700" height="880" fill="' + d.cFbg + '"/>';
+p += '<path d="M134 214L566 124Q606 116 610 156V214Z" ' + gr + '/>';
+p += '<path d="M134 214H586A24 24 0 0 1 610 238V792A44 44 0 0 1 566 836H134Z" fill="' + cf + '"/>';
+p += '<rect x="166" y="244" width="412" height="450" rx="4" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 206, 276, 330, useLogo);
+p += label(ft, 392, 782, 50, d.cText, 380);
+var ys = [300, 436, 572, 708];
+for (i = 0; i < ys.length; i++) {
+p += '<rect x="84" y="' + ys[i] + '" width="104" height="36" rx="18" ' + gr + '/>';
+}
+} else if (f === 9) {
+W = 700;
+H = 940;
+p += '<rect width="700" height="940" fill="' + d.cFbg + '"/>';
+for (i = 0; i < 3; i++) {
+var sx = 262 + i * 90;
+p += '<path d="M' + sx + ' 62C' + (sx - 26) + ' 92 ' + (sx + 24) + ' 112 ' + sx + ' 142C' + (sx - 12) + ' 160 ' + (sx - 4) + ' 168 ' + sx + ' 176" fill="none" stroke="' + cf + '" stroke-width="16" stroke-linecap="round"/>';
+}
+p += '<path d="M520 340H548C628 340 656 396 656 452C656 508 626 566 548 566H520" fill="none" stroke="' + cf + '" stroke-width="34" stroke-linejoin="round"/>';
+p += '<path d="M190 250H520V590C520 654 480 694 420 694H290C230 694 190 654 190 590Z" fill="' + d.bg + '" stroke="' + cf + '" stroke-width="20" stroke-linejoin="round"/>';
+p += qrGroup(m, d, 215, 296, 280, useLogo);
+p += '<rect x="130" y="706" width="450" height="30" rx="15" fill="' + cf + '"/>';
+p += '<path d="M168 736H542C542 782 494 812 442 812H268C216 812 168 782 168 736Z" fill="' + cf + '"/>';
+p += label(ft, 355, 904, 48, d.cText, 420);
+} else if (f === 10) {
+W = 1000;
+H = 1000;
+p += '<rect width="1000" height="1000" fill="' + d.cFbg + '"/>';
+var n = m.length;
+var k = 500 / (n + 8);
+var rnd = rngOf(seedOf(m));
+var dots = '';
+var c0 = -Math.ceil(250 / k) - 1;
+var c1 = Math.ceil(750 / k) + 1;
+var r0 = -Math.ceil(200 / k) - 1;
+var r1 = Math.ceil(800 / k) + 1;
+for (var ci = c0; ci <= c1; ci++) {
+for (var rj = r0; rj <= r1; rj++) {
+var px = 250 + (ci + .5) * k;
+var py = 200 + (rj + .5) * k;
+if (px > 240 && px < 760 && py > 190 && py < 710) {
+continue;
+}
+var xn = (px - 500) / 400;
+var yn = (535 - py) / 400;
+var q = xn * xn + yn * yn - 1;
+if (q * q * q - xn * xn * yn * yn * yn > -.012) {
+continue;
+}
+if (rnd() < .55) {
+dots += circle(px, py, k * .46);
+}
+}
+}
+p += '<path fill="' + cf + '" d="' + dots + '"/>';
+p += qrGroup(m, d, 250, 200, 500, useLogo);
+} else {
+W = 1000;
+H = 1000;
+var stem = '#3a2622';
+p += '<rect width="1000" height="1000" fill="' + d.cFbg + '"/>';
+p += qrGroup(m, d, 230, 190, 540, useLogo);
+p += branch(100, 120, 260, -8, d, stem) + branch(620, 90, 250, -12, d, stem);
+p += tulip(870, 70, 1, 12, d, stem) + tulip(110, 250, .8, -14, d, stem) + tulip(880, 650, 1.35, 8, d, stem) + tulip(130, 930, .9, 70, d, stem);
+p += daisy(90, 470, 46, d, stem) + daisy(500, 80, 40, d, stem) + daisy(900, 400, 44, d, stem) + daisy(330, 905, 52, d, stem) + daisy(770, 915, 42, d, stem);
+p += branch(70, 700, 220, -70, d, stem) + branch(900, 520, 200, -105, d, stem) + branch(470, 860, 200, -8, d, stem);
+}
+return { W: W, H: H, p: p };
+}
 function compose(m, d, useLogo) {
 var W = 1000;
 var H = 1000;
@@ -376,7 +570,7 @@ p += '<rect x="40" y="40" width="560" height="680" rx="30" fill="' + d.cFrame + 
 p += '<rect x="58" y="58" width="524" height="544" rx="16" fill="' + d.bg + '"/>';
 p += qrGroup(m, d, 100, 100, 440, useLogo);
 p += label(ft, 320, 680, 52, d.cText, 460);
-} else {
+} else if (d.frame === 3) {
 W = 640;
 H = 820;
 p += '<rect width="640" height="820" fill="' + d.cFbg + '"/>';
@@ -385,6 +579,11 @@ p += '<path d="M290 136L320 178L350 136Z" fill="' + d.cFrame + '"/>';
 p += label(ft, 320, 108, 50, d.cText, 360);
 p += '<rect x="40" y="188" width="560" height="592" rx="34" fill="' + d.bg + '" stroke="' + d.cFrame + '" stroke-width="16"/>';
 p += qrGroup(m, d, 100, 254, 440, useLogo);
+} else {
+var ex = extraFrame(m, d, useLogo);
+W = ex.W;
+H = ex.H;
+p = ex.p;
 }
 return { svg: '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + p + '</svg>', w: W, h: H };
 }
@@ -472,7 +671,10 @@ for (var k in DEF) {
 d[k] = DEF[k];
 }
 d.frame = i;
-d.cText = FRAME_TEXT[i];
+d.cText = metaFor(i).cText;
+if (metaFor(i).cFrame) {
+d.cFrame = metaFor(i).cFrame;
+}
 d.ftext = 'Scan';
 return compose(sample(), d, false).svg;
 }
@@ -582,11 +784,12 @@ afterFrame();
 }));
 function pickFrame(n) {
 D.frame = n;
-D.cText = FRAME_TEXT[n];
+D.cText = metaFor(n).cText;
+D.cFrame = metaFor(n).cFrame || '#000000';
 paintColors();
 afterFrame();
 }
-for (i = 1; i <= 3; i++) {
+for (i = 1; i <= FRAME_COUNT; i++) {
 (function (n) {
 var t = tile(frameThumb(n), false, optLabel(n - 1), function () {
 pickFrame(n);
@@ -598,6 +801,9 @@ framesEl.appendChild(t);
 function afterFrame() {
 mark(framesEl, D.frame);
 $('qp-fopts').hidden = D.frame === 0;
+var noText = !!metaFor(D.frame).noText;
+$('qp-ftext').closest('.qp-field').hidden = noText;
+colorNodes.cText.wrap.hidden = noText;
 changed();
 }
 for (i = 0; i < SHAPE_COUNT; i++) {
