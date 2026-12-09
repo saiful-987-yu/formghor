@@ -244,22 +244,15 @@ border-radius: 22px;
 }
 .g-qrband-ic {
 display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 52px;
-height: 52px;
-border-radius: 14px;
-background: var(--g-ink);
-color: var(--g-ink-text);
+flex: none;
+width: 56px;
+height: 56px;
 }
-.g-qrband-ic svg {
-width: 28px;
-height: 28px;
-fill: none;
-stroke: currentColor;
-stroke-width: 1.8;
-stroke-linecap: round;
-stroke-linejoin: round;
+.g-qrband-ic img {
+display: block;
+width: 100%;
+height: 100%;
+border-radius: 14px;
 }
 .g-qrband-title {
 margin: 0 0 6px;

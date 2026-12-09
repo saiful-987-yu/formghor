@@ -1498,7 +1498,7 @@ window.setTimeout(startCamera, 300);
 }
 }
 G.pageTitle = function () {
-return G.t('qrp.title') + ' - ' + G.t('site.name');
+return G.t('qrp.seoTitle') + ' - ' + G.t('site.name');
 };
 document.addEventListener('DOMContentLoaded', init);
 })();
