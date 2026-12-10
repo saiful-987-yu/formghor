@@ -341,12 +341,13 @@ out += logoMarkup(n, d);
 }
 return out;
 }
-function qrGroup(m, d, x, y, S, useLogo) {
-var full = m.length + 8;
+function qrGroup(m, d, x, y, S, useLogo, qz) {
+var q = qz === undefined ? 4 : qz;
+var full = m.length + q * 2;
 var k = S / full;
 var out = '<g transform="translate(' + n2(x) + ' ' + n2(y) + ') scale(' + (Math.round(k * 100000) / 100000) + ')">';
 out += '<rect width="' + full + '" height="' + full + '" fill="' + d.bg + '"/>';
-out += '<g transform="translate(4 4)">' + qrBody(m, d, useLogo) + '</g></g>';
+out += '<g transform="translate(' + q + ' ' + q + ')">' + qrBody(m, d, useLogo) + '</g></g>';
 return out;
 }
 function transparent(payload) {
@@ -429,115 +430,125 @@ var H = 860;
 var i;
 if (f === 4) {
 W = 640;
-H = 880;
-p += '<rect width="640" height="880" fill="' + d.cFbg + '"/>';
+H = 906;
+p += '<rect width="640" height="906" fill="' + d.cFbg + '"/>';
 p += label(ft, 320, 80, 50, d.cText, 460);
-p += '<path d="M0 720L96 692L132 806L0 868Z" ' + gr + '/>';
+p += '<g transform="translate(0 26)"><path d="M0 720L96 692L132 806L0 868Z" ' + gr + '/>';
 p += '<path d="M104 706L196 692C262 676 336 660 412 654C470 649 522 650 546 672C562 688 552 708 526 712C494 718 456 720 428 726C402 731 386 748 360 762C328 780 284 794 246 782C226 776 214 768 204 756Z" fill="' + d.cFbg + '" stroke="' + cf + '" stroke-width="12" stroke-linejoin="round"/>';
-p += '<path d="M322 722C354 712 394 708 432 714" fill="none" stroke="' + cf + '" stroke-width="12" stroke-linecap="round"/><path d="M262 752C290 744 318 736 342 726" fill="none" stroke="' + cf + '" stroke-width="10" stroke-linecap="round"/>';
-p += '<rect x="96" y="124" width="448" height="420" rx="28" fill="' + d.bg + '" stroke="' + cf + '" stroke-width="18"/>';
-p += qrGroup(m, d, 155, 166, 330, useLogo);
-p += '<rect x="50" y="552" width="540" height="24" rx="12" ' + gr + '/>';
-p += '<path d="M104 580H536C536 640 478 680 416 680H224C162 680 104 640 104 580Z" fill="' + cf + '"/>';
+p += '<path d="M322 722C354 712 394 708 432 714" fill="none" stroke="' + cf + '" stroke-width="12" stroke-linecap="round"/><path d="M262 752C290 744 318 736 342 726" fill="none" stroke="' + cf + '" stroke-width="10" stroke-linecap="round"/></g>';
+p += '<rect x="96" y="124" width="448" height="446" rx="28" fill="' + d.bg + '" stroke="' + cf + '" stroke-width="18"/>';
+p += qrGroup(m, d, 112, 142, 416, useLogo, 2);
+p += '<rect x="50" y="578" width="540" height="24" rx="12" ' + gr + '/>';
+p += '<path d="M104 606H536C536 666 478 706 416 706H224C162 706 104 666 104 606Z" fill="' + cf + '"/>';
 } else if (f === 5) {
 W = 700;
-H = 880;
-p += '<rect width="700" height="880" fill="' + d.cFbg + '"/>';
-var sl = [[170, 112, 250, 62], [335, 102, 400, 52], [452, 72, 472, 62], [540, 118, 625, 58], [70, 285, 145, 228], [82, 306, 122, 276], [605, 280, 675, 238], [620, 304, 652, 286], [68, 505, 135, 458], [90, 526, 116, 508], [610, 510, 676, 464], [86, 646, 122, 618], [610, 656, 662, 624], [70, 726, 130, 694], [600, 750, 662, 708], [190, 812, 252, 768], [322, 832, 382, 796], [424, 812, 456, 800]];
+H = 800;
+p += '<rect width="700" height="800" fill="' + d.cFbg + '"/>';
+var sl = [[170, 112, 250, 62], [335, 102, 400, 52], [452, 72, 472, 62], [540, 118, 625, 58], [70, 285, 145, 228], [82, 306, 122, 276], [605, 280, 675, 238], [620, 304, 652, 286], [68, 425, 135, 378], [90, 446, 116, 428], [610, 430, 676, 384], [86, 566, 122, 538], [610, 576, 662, 544], [70, 646, 130, 614], [600, 670, 662, 628], [190, 732, 252, 688], [322, 752, 382, 716], [424, 732, 456, 720]];
 for (i = 0; i < sl.length; i++) {
 p += '<path d="M' + sl[i][0] + ' ' + sl[i][1] + 'L' + sl[i][2] + ' ' + sl[i][3] + '" stroke="' + cf + '" stroke-width="10" stroke-linecap="round" fill="none"/>';
 }
-p += '<rect x="120" y="96" width="460" height="690" rx="26" fill="' + cf + '"/>';
-p += '<rect x="148" y="124" width="404" height="470" rx="6" fill="' + d.bg + '"/>';
-p += qrGroup(m, d, 180, 156, 340, useLogo);
-p += label(ft, 350, 702, 52, d.cText, 380);
+p += '<rect x="120" y="96" width="460" height="610" rx="26" fill="' + cf + '"/>';
+p += '<rect x="148" y="124" width="404" height="404" rx="6" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 152, 128, 396, useLogo, 2);
+p += label(ft, 350, 640, 52, d.cText, 380);
 } else if (f === 6) {
 W = 700;
 H = 900;
 p += '<rect width="700" height="900" fill="' + d.cFbg + '"/>';
 p += '<rect x="100" y="236" width="500" height="620" rx="24" fill="' + cf + '"/>';
-p += '<rect x="124" y="262" width="452" height="470" rx="6" fill="' + d.bg + '"/>';
-p += qrGroup(m, d, 170, 292, 360, useLogo);
-p += label(ft, 350, 800, 52, d.cText, 400);
+p += '<rect x="124" y="262" width="452" height="474" rx="6" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 127, 282, 446, useLogo, 2);
+p += label(ft, 350, 806, 52, d.cText, 400);
 p += '<path d="M42 176H658L616 228L658 280H42L84 228Z" ' + gr + '/>';
 var loop = '<path d="M350 212C312 130 232 94 202 130C176 162 206 224 284 246C318 255 340 240 350 224Z" fill="' + cf + '" stroke="' + d.cFbg + '" stroke-width="4"/><path d="M332 198C302 152 252 132 234 150C220 166 242 198 288 212C314 220 328 212 334 202Z" ' + gr + '/>';
 p += '<g transform="translate(350 222) scale(1.4) translate(-350 -222)">' + loop + '<g transform="translate(700 0) scale(-1 1)">' + loop + '</g></g>';
 p += '<rect x="312" y="160" width="76" height="96" rx="22" ' + gr + ' stroke="' + cf + '" stroke-width="10"/>';
 } else if (f === 7) {
 W = 800;
-H = 780;
-p += '<rect width="800" height="780" fill="' + d.cFbg + '"/>';
-p += '<path d="M40 430H210V574H40L96 502Z" ' + gr + '/><path d="M760 430H590V574H760L704 502Z" ' + gr + '/>';
-p += '<rect x="160" y="500" width="480" height="200" rx="38" fill="' + cf + '"/>';
-p += '<rect x="196" y="100" width="408" height="500" rx="22" fill="' + cf + '"/>';
-p += '<rect x="218" y="122" width="364" height="420" rx="6" fill="' + d.bg + '"/>';
-p += qrGroup(m, d, 250, 150, 300, useLogo);
-p += label(ft, 400, 652, 50, d.cText, 380);
+H = 700;
+p += '<rect width="800" height="700" fill="' + d.cFbg + '"/>';
+p += '<path d="M40 376H210V520H40L96 448Z" ' + gr + '/><path d="M760 376H590V520H760L704 448Z" ' + gr + '/>';
+p += '<rect x="160" y="446" width="480" height="200" rx="38" fill="' + cf + '"/>';
+p += '<rect x="196" y="100" width="408" height="420" rx="22" fill="' + cf + '"/>';
+p += '<rect x="218" y="122" width="364" height="366" rx="6" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 221, 124, 358, useLogo, 2);
+p += label(ft, 400, 592, 50, d.cText, 380);
 } else if (f === 8) {
 W = 700;
-H = 880;
-p += '<rect width="700" height="880" fill="' + d.cFbg + '"/>';
+H = 840;
+p += '<rect width="700" height="840" fill="' + d.cFbg + '"/>';
 p += '<path d="M134 214L566 124Q606 116 610 156V214Z" ' + gr + '/>';
-p += '<path d="M134 214H586A24 24 0 0 1 610 238V792A44 44 0 0 1 566 836H134Z" fill="' + cf + '"/>';
-p += '<rect x="166" y="244" width="412" height="450" rx="4" fill="' + d.bg + '"/>';
-p += qrGroup(m, d, 206, 276, 330, useLogo);
-p += label(ft, 392, 782, 50, d.cText, 380);
-var ys = [300, 436, 572, 708];
+p += '<path d="M134 214H586A24 24 0 0 1 610 238V752A44 44 0 0 1 566 796H134Z" fill="' + cf + '"/>';
+p += '<rect x="166" y="244" width="412" height="412" rx="4" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 172, 248, 400, useLogo, 2);
+p += label(ft, 392, 744, 50, d.cText, 380);
+var ys = [290, 410, 530, 650];
 for (i = 0; i < ys.length; i++) {
 p += '<rect x="84" y="' + ys[i] + '" width="104" height="36" rx="18" ' + gr + '/>';
 }
 } else if (f === 9) {
 W = 700;
-H = 940;
-p += '<rect width="700" height="940" fill="' + d.cFbg + '"/>';
+H = 900;
+p += '<rect width="700" height="900" fill="' + d.cFbg + '"/>';
 for (i = 0; i < 3; i++) {
 var sx = 262 + i * 90;
 p += '<path d="M' + sx + ' 62C' + (sx - 26) + ' 92 ' + (sx + 24) + ' 112 ' + sx + ' 142C' + (sx - 12) + ' 160 ' + (sx - 4) + ' 168 ' + sx + ' 176" fill="none" stroke="' + cf + '" stroke-width="16" stroke-linecap="round"/>';
 }
-p += '<path d="M520 340H548C628 340 656 396 656 452C656 508 626 566 548 566H520" fill="none" stroke="' + cf + '" stroke-width="34" stroke-linejoin="round"/>';
-p += '<path d="M190 250H520V590C520 654 480 694 420 694H290C230 694 190 654 190 590Z" fill="' + d.bg + '" stroke="' + cf + '" stroke-width="20" stroke-linejoin="round"/>';
-p += qrGroup(m, d, 215, 296, 280, useLogo);
-p += '<rect x="130" y="706" width="450" height="30" rx="15" fill="' + cf + '"/>';
-p += '<path d="M168 736H542C542 782 494 812 442 812H268C216 812 168 782 168 736Z" fill="' + cf + '"/>';
-p += label(ft, 355, 904, 48, d.cText, 420);
+p += '<path d="M520 330H548C628 330 656 384 656 436C656 488 626 540 548 540H520" fill="none" stroke="' + cf + '" stroke-width="34" stroke-linejoin="round"/>';
+var mug = 'M190 250H520V560C520 620 482 650 424 650H286C228 650 190 620 190 560Z';
+p += '<path d="' + mug + '" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 203, 262, 304, useLogo, 2);
+p += '<path d="' + mug + '" fill="none" stroke="' + cf + '" stroke-width="20" stroke-linejoin="round"/>';
+p += '<rect x="130" y="664" width="450" height="30" rx="15" fill="' + cf + '"/>';
+p += '<path d="M168 694H542C542 740 494 770 442 770H268C216 770 168 740 168 694Z" fill="' + cf + '"/>';
+p += label(ft, 355, 860, 48, d.cText, 420);
 } else if (f === 10) {
 W = 1000;
 H = 1000;
 p += '<rect width="1000" height="1000" fill="' + d.cFbg + '"/>';
 var n = m.length;
-var k = 500 / (n + 8);
+var kk = 470 / n;
+var S = (n + 4) * kk;
+var gx = 500 - S / 2;
+var gy = 455 - S / 2;
+var ox = gx + 2 * kk;
+var oy = gy + 2 * kk;
 var rnd = rngOf(seedOf(m));
 var dots = '';
-var c0 = -Math.ceil(250 / k) - 1;
-var c1 = Math.ceil(750 / k) + 1;
-var r0 = -Math.ceil(200 / k) - 1;
-var r1 = Math.ceil(800 / k) + 1;
-for (var ci = c0; ci <= c1; ci++) {
-for (var rj = r0; rj <= r1; rj++) {
-var px = 250 + (ci + .5) * k;
-var py = 200 + (rj + .5) * k;
-if (px > 240 && px < 760 && py > 190 && py < 710) {
+var ci0 = -Math.ceil(ox / kk) - 1;
+var ci1 = Math.ceil((1000 - ox) / kk) + 1;
+var cj0 = -Math.ceil(oy / kk) - 1;
+var cj1 = Math.ceil((1000 - oy) / kk) + 1;
+for (var ci = ci0; ci <= ci1; ci++) {
+for (var rj = cj0; rj <= cj1; rj++) {
+var px = ox + (ci + .5) * kk;
+var py = oy + (rj + .5) * kk;
+if (px > gx - .5 * kk && px < gx + S + .5 * kk && py > gy - .5 * kk && py < gy + S + .5 * kk) {
 continue;
 }
-var xn = (px - 500) / 400;
-var yn = (535 - py) / 400;
-var q = xn * xn + yn * yn - 1;
-if (q * q * q - xn * xn * yn * yn * yn > -.012) {
+var xn = (px - 500) / 430;
+var yn = (545 - py) / 430;
+var q3 = xn * xn + yn * yn - 1;
+if (q3 * q3 * q3 - xn * xn * yn * yn * yn > -.012) {
 continue;
 }
 if (rnd() < .55) {
-dots += circle(px, py, k * .46);
+dots += circle(px, py, kk * .46);
 }
 }
 }
 p += '<path fill="' + cf + '" d="' + dots + '"/>';
-p += qrGroup(m, d, 250, 200, 500, useLogo);
+p += qrGroup(m, d, gx, gy, S, useLogo, 2);
 } else {
 W = 1000;
 H = 1000;
 var stem = '#3a2622';
+var nn = m.length;
+var fk = 470 / nn;
+var fS = (nn + 4) * fk;
 p += '<rect width="1000" height="1000" fill="' + d.cFbg + '"/>';
-p += qrGroup(m, d, 230, 190, 540, useLogo);
+p += qrGroup(m, d, 500 - fS / 2, 500 - fS / 2, fS, useLogo, 2);
 p += branch(100, 120, 260, -8, d, stem) + branch(620, 90, 250, -12, d, stem);
 p += tulip(870, 70, 1, 12, d, stem) + tulip(110, 250, .8, -14, d, stem) + tulip(880, 650, 1.35, 8, d, stem) + tulip(130, 930, .9, 70, d, stem);
 p += daisy(90, 470, 46, d, stem) + daisy(500, 80, 40, d, stem) + daisy(900, 400, 44, d, stem) + daisy(330, 905, 52, d, stem) + daisy(770, 915, 42, d, stem);
@@ -554,31 +565,31 @@ if (d.frame === 0) {
 p = qrGroup(m, d, 0, 0, 1000, useLogo);
 } else if (d.frame === 1) {
 W = 720;
-H = 880;
-p += '<rect width="720" height="880" fill="' + d.cFbg + '"/>';
-p += '<rect x="120" y="36" width="480" height="560" rx="16" fill="' + d.bg + '" stroke="' + d.cFrame + '" stroke-width="14"/>';
-p += qrGroup(m, d, 170, 76, 380, useLogo);
-p += '<rect x="60" y="474" width="600" height="360" rx="28" fill="' + d.cFbg + '" stroke="' + d.cFrame + '" stroke-width="14"/>';
-p += '<path d="M62 500L360 700L658 500" fill="none" stroke="' + d.cFrame + '" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>';
-p += '<path d="M60 476L118 412V476Z" fill="' + d.cFrame + '"/><path d="M660 476L602 412V476Z" fill="' + d.cFrame + '"/>';
-p += label(ft, 360, 786, 54, d.cText, 440);
+H = 900;
+p += '<rect width="720" height="900" fill="' + d.cFbg + '"/>';
+p += '<rect x="120" y="36" width="480" height="580" rx="16" fill="' + d.bg + '" stroke="' + d.cFrame + '" stroke-width="14"/>';
+p += qrGroup(m, d, 134, 50, 452, useLogo, 2);
+p += '<rect x="60" y="496" width="600" height="360" rx="28" fill="' + d.cFbg + '" stroke="' + d.cFrame + '" stroke-width="14"/>';
+p += '<path d="M62 522L360 722L658 522" fill="none" stroke="' + d.cFrame + '" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>';
+p += '<path d="M60 498L118 434V498Z" fill="' + d.cFrame + '"/><path d="M660 498L602 434V498Z" fill="' + d.cFrame + '"/>';
+p += label(ft, 360, 808, 54, d.cText, 440);
 } else if (d.frame === 2) {
 W = 640;
-H = 760;
-p += '<rect width="640" height="760" fill="' + d.cFbg + '"/>';
-p += '<rect x="40" y="40" width="560" height="680" rx="30" fill="' + d.cFrame + '"/>';
-p += '<rect x="58" y="58" width="524" height="544" rx="16" fill="' + d.bg + '"/>';
-p += qrGroup(m, d, 100, 100, 440, useLogo);
-p += label(ft, 320, 680, 52, d.cText, 460);
+H = 740;
+p += '<rect width="640" height="740" fill="' + d.cFbg + '"/>';
+p += '<rect x="40" y="40" width="560" height="660" rx="30" fill="' + d.cFrame + '"/>';
+p += '<rect x="58" y="58" width="524" height="524" rx="16" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 63, 63, 514, useLogo, 2);
+p += label(ft, 320, 652, 52, d.cText, 460);
 } else if (d.frame === 3) {
 W = 640;
-H = 820;
-p += '<rect width="640" height="820" fill="' + d.cFbg + '"/>';
+H = 780;
+p += '<rect width="640" height="780" fill="' + d.cFbg + '"/>';
 p += '<rect x="110" y="40" width="420" height="100" rx="50" fill="' + d.cFrame + '"/>';
 p += '<path d="M290 136L320 178L350 136Z" fill="' + d.cFrame + '"/>';
 p += label(ft, 320, 108, 50, d.cText, 360);
-p += '<rect x="40" y="188" width="560" height="592" rx="34" fill="' + d.bg + '" stroke="' + d.cFrame + '" stroke-width="16"/>';
-p += qrGroup(m, d, 100, 254, 440, useLogo);
+p += '<rect x="40" y="188" width="560" height="552" rx="34" fill="' + d.bg + '" stroke="' + d.cFrame + '" stroke-width="16"/>';
+p += qrGroup(m, d, 56, 196, 528, useLogo, 2);
 } else {
 var ex = extraFrame(m, d, useLogo);
 W = ex.W;
