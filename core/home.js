@@ -539,9 +539,10 @@ var fb = httpLink(social.facebook);
 if (fb) {
 box.appendChild(devButton(fb, G.t('social.facebook'), false, true, 'facebook'));
 }
-var web = httpLink(social.website);
-if (web) {
-box.appendChild(devButton(web, G.t('dev.work'), false, true, 'website'));
+var site = httpLink(cfg.portfolio);
+if (site) {
+box.appendChild(devButton(site + '#websites', G.t('dev.work'), false, true, 'website'));
+box.appendChild(devButton(site + '#about', G.t('dvp.more'), false, true, 'about'));
 }
 }
 }

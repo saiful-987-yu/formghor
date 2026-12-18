@@ -19,7 +19,7 @@ fields: {
 name: 'Saiful Islam',
 work: 'App & Web developer',
 phone: '01610-622995',
-email: 'saiful-987-yu@gmail.com',
+email: 'saiful.987.yu@gmail.com',
 link: 'fb.com/Saiful.Islam.Personal',
 address: 'Haji edrish miya Bazar, Subarnachar, Noakhali.',
 qr_text: 'https://fb.com/Saiful.Islam.Personal'

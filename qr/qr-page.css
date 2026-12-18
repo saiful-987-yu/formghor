@@ -642,6 +642,7 @@ max-width: 360px;
 margin: 0 auto;
 }
 .qp-dl,
+.qp-dlsz,
 .qp-dlm {
 display: inline-flex;
 align-items: center;
@@ -656,13 +657,88 @@ cursor: pointer;
 }
 .qp-dl {
 flex: 1;
-gap: 10px;
-padding: 0 18px;
+min-width: 0;
+gap: 8px;
+padding: 0 8px;
 white-space: nowrap;
+}
+.qp-dlsz,
+.qp-dlm {
+flex: none;
+width: 62px;
+padding: 0;
+}
+.qp-dlsz {
+font-size: .84rem;
+white-space: nowrap;
+border-right: 1px solid color-mix(in srgb, var(--g-ink-text) 28%, transparent);
 border-radius: 999px 0 0 999px;
 }
+.qp-dlsz:disabled {
+opacity: .4;
+cursor: default;
+}
+.qp-dlmenu.qp-szmenu {
+right: auto;
+left: 0;
+min-width: 240px;
+}
+.qp-szt {
+display: flex;
+align-items: baseline;
+gap: 8px;
+white-space: nowrap;
+}
+.qp-szt small {
+font-weight: 500;
+opacity: .65;
+}
+.qp-szc {
+padding: 6px;
+}
+.qp-szrow {
+display: flex;
+gap: 8px;
+}
+.qp-szrow input {
+width: 100%;
+min-width: 0;
+min-height: 44px;
+padding: 0 12px;
+font: inherit;
+font-size: 16px;
+color: var(--g-text);
+background: transparent;
+border: 1px solid var(--g-line);
+border-radius: 10px;
+}
+.qp-szrow input.is-bad {
+border-color: #d93025;
+color: #d93025;
+}
+.qp-szrow button {
+flex: none;
+min-height: 44px;
+padding: 0 14px;
+font: inherit;
+font-weight: 700;
+color: var(--g-ink-text);
+background: var(--g-ink);
+border: 0;
+border-radius: 10px;
+cursor: pointer;
+}
+.qp-szerr {
+margin: 6px 2px 0;
+max-width: 220px;
+font-size: .82rem;
+color: #d93025;
+}
+.qp-szc[hidden],
+.qp-szerr[hidden] {
+display: none;
+}
 .qp-dlm {
-width: 54px;
 border-left: 1px solid color-mix(in srgb, var(--g-ink-text) 28%, transparent);
 border-radius: 0 999px 999px 0;
 }

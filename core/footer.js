@@ -65,6 +65,14 @@ nav.appendChild(all);
 var mine = el('a', 'g-footer-link', G.t('pf.open'));
 mine.href = base + 'profile/index.html';
 nav.appendChild(mine);
+var site = linkFor('website', G.config && G.config.portfolio);
+if (site) {
+var dev = el('a', 'g-footer-link', G.t('dvp.footer'));
+dev.href = site;
+dev.target = '_blank';
+dev.rel = 'me noopener';
+nav.appendChild(dev);
+}
 top.appendChild(nav);
 inner.appendChild(top);
 var icons = el('nav', 'g-footer-social');
@@ -78,7 +86,7 @@ var a = el('a');
 a.href = href;
 if (key !== 'call') {
 a.target = '_blank';
-a.rel = 'noopener';
+a.rel = 'me noopener';
 }
 a.setAttribute('aria-label', G.t('social.' + key));
 a.innerHTML = ICONS[key];

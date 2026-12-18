@@ -7,6 +7,7 @@
 <meta name="robots" content="index, follow">
 <meta name="description" content="ফ্রি QR কোড জেনারেটর ও স্ক্যানার: লিংক, WiFi, কন্টাক্ট, WhatsApp ইত্যাদির QR বানান, ফ্রেম-লোগো-রঙে ডিজাইন করুন, PNG/JPG/PDF নামান, ক্যামেরা বা গ্যালারি থেকে স্ক্যান করুন।">
 <link rel="canonical" href="https://saiful-987-yu.github.io/formghor/qr/">
+<meta name="author" content="Saiful Islam Chiam">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ফর্মঘর">
 <meta property="og:locale" content="bn_BD">
@@ -141,8 +142,20 @@
 <div class="qp-out">
 <div class="qp-preview" id="qp-preview" aria-live="polite"></div>
 <div class="qp-split" id="qp-split">
+<button class="qp-dlsz" id="qp-dlsize" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="qp-szmenu" data-i18n-label="qrp.sz">1200px</button>
 <button class="qp-dl" id="qp-dl" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/></svg><span><span data-i18n="qrp.dl">ডাউনলোড</span> <b id="qp-dl-f">PNG</b></span></button>
 <button class="qp-dlm" id="qp-dlmore" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="qp-dlmenu" data-i18n-label="qrp.dlfmt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="qp-dlmenu qp-szmenu" id="qp-szmenu" role="menu" hidden>
+<button class="qp-dli qp-szi" type="button" role="menuitemradio" aria-checked="false" data-size="600"><span class="qp-szt"><span data-i18n="qrp.sz.n">সাধারণ</span><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli qp-szi" type="button" role="menuitemradio" aria-checked="true" data-size="1200"><span class="qp-szt"><span data-i18n="qrp.sz.d">আদর্শ</span><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli qp-szi" type="button" role="menuitemradio" aria-checked="false" data-size="2048"><span class="qp-szt"><span data-i18n="qrp.sz.h">হাই</span><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli qp-szi" type="button" role="menuitemradio" aria-checked="false" data-size="4096"><span class="qp-szt"><span data-i18n="qrp.sz.f">ফুল হাই</span><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<button class="qp-dli qp-szi" type="button" role="menuitemradio" aria-checked="false" data-size="custom"><span class="qp-szt"><span data-i18n="qrp.sz.c">কাস্টম</span><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<div class="qp-szc" id="qp-szc" hidden>
+<div class="qp-szrow"><input id="qp-szin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" enterkeyhint="done" placeholder="100 - 4096" data-i18n-label="qrp.sz.c"><button id="qp-szok" type="button" data-i18n="qrp.sz.ok">ঠিক আছে</button></div>
+<p class="qp-szerr" id="qp-szerr" role="alert" hidden data-i18n="qrp.sz.err">১০০ থেকে ৪০৯৬-এর মধ্যে সংখ্যা লিখুন।</p>
+</div>
+</div>
 <div class="qp-dlmenu" id="qp-dlmenu" role="menu" hidden>
 <button class="qp-dli" type="button" role="menuitemradio" aria-checked="true" data-fmt="png"><span>PNG</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
 <button class="qp-dli" type="button" role="menuitemradio" aria-checked="false" data-fmt="jpg"><span>JPG</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
