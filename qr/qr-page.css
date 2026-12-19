@@ -131,6 +131,13 @@ min-width: 0;
 display: grid;
 gap: 14px;
 }
+.qp-gf {
+display: grid;
+gap: 14px;
+}
+.qp-gf[hidden] {
+display: none;
+}
 .qp-fields[hidden] {
 display: none;
 }
@@ -146,7 +153,8 @@ color: var(--g-muted);
 .qp-field input:not([type="checkbox"]),
 .qp-field select,
 .qp-field textarea,
-.qp-gitem input {
+.qp-gitem > input,
+.qp-gitem > .qp-in > input {
 width: 100%;
 min-width: 0;
 min-height: 48px;
@@ -165,7 +173,8 @@ line-height: 1.6;
 .qp-field input:focus,
 .qp-field select:focus,
 .qp-field textarea:focus,
-.qp-gitem input:focus {
+.qp-gitem > input:focus,
+.qp-gitem > .qp-in > input:focus {
 border-color: var(--g-text);
 }
 .qp-gitem {

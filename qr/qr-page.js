@@ -68,92 +68,99 @@ return /^8801[3-9][0-9]{8}$/.test(d) ? d : '';
 }
 return d.length >= 8 && d.length <= 15 ? d : '';
 }
-function buildPayload(type) {
+function buildPayload(type, prefix) {
+var base = prefix || 'qp-';
+function v(key) {
+return val(base + key);
+}
+function el(key) {
+return $(base + key);
+}
 if (type === 'text') {
-return val('qp-text');
+return v('text');
 }
 if (type === 'url') {
-var link = val('qp-url');
+var link = v('url');
 if (!link) {
 return '';
 }
 return /^[a-z][a-z0-9+.-]*:/i.test(link) ? link : 'https://' + link;
 }
 if (type === 'sms') {
-var smsNum = val('qp-smsnum').replace(/[\s-]/g, '');
+var smsNum = v('smsnum').replace(/[\s-]/g, '');
 if (!/^\+?[0-9]{3,}$/.test(smsNum)) {
 return '';
 }
-var smsMsg = val('qp-smsmsg');
+var smsMsg = v('smsmsg');
 return 'sms:' + smsNum + (smsMsg ? '?body=' + encodeURIComponent(smsMsg) : '');
 }
 if (type === 'msn') {
-var raw = val('qp-msn').replace(/^@/, '');
+var raw = v('msn').replace(/^@/, '');
 var found = raw.match(/(?:m\.me|messenger\.com\/t|facebook\.com|fb\.com)\/(.+)$/i);
 var id = (found ? found[1] : raw).replace(/^profile\.php\?id=/i, '').split(/[?#&\/]/)[0];
 return /^[A-Za-z0-9._-]{2,}$/.test(id) ? 'https://m.me/' + id : '';
 }
 if (type === 'wifi') {
-var ssid = val('qp-ssid');
+var ssid = v('ssid');
 if (!ssid) {
 return '';
 }
-var sec = $('qp-sec').value;
+var sec = el('sec').value;
 var out = 'WIFI:T:' + (sec === 'nopass' ? 'nopass' : sec) + ';S:' + escWifi(ssid) + ';';
-if (sec !== 'nopass' && val('qp-pass')) {
-out += 'P:' + escWifi(val('qp-pass')) + ';';
+if (sec !== 'nopass' && v('pass')) {
+out += 'P:' + escWifi(v('pass')) + ';';
 }
-if ($('qp-hidden').checked) {
+if (el('hidden').checked) {
 out += 'H:true;';
 }
 return out + ';';
 }
 if (type === 'contact') {
-var name = val('qp-cname');
-var tel = val('qp-cphone').replace(/[\s-]/g, '');
+var name = v('cname');
+var tel = v('cphone').replace(/[\s-]/g, '');
 if (!name && !tel) {
 return '';
 }
 var lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:;' + escCard(name) + ';;;', 'FN:' + escCard(name)];
-if (val('qp-corg')) {
-lines.push('ORG:' + escCard(val('qp-corg')));
+if (v('corg')) {
+lines.push('ORG:' + escCard(v('corg')));
 }
 if (tel) {
 lines.push('TEL;TYPE=CELL:' + escCard(tel));
 }
-if (val('qp-cemail')) {
-lines.push('EMAIL:' + escCard(val('qp-cemail')));
+if (v('cemail')) {
+lines.push('EMAIL:' + escCard(v('cemail')));
 }
-if (val('qp-curl')) {
-lines.push('URL:' + escCard(val('qp-curl')));
+if (v('curl')) {
+lines.push('URL:' + escCard(v('curl')));
 }
 lines.push('END:VCARD');
 return lines.join('\r\n');
 }
 if (type === 'phone') {
-var phone = val('qp-phone').replace(/[\s-]/g, '');
+var phone = v('phone').replace(/[\s-]/g, '');
 return /^\+?[0-9]{3,}$/.test(phone) ? 'tel:' + phone : '';
 }
 if (type === 'email') {
-var mail = val('qp-email');
+var mail = v('email');
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
 return '';
 }
 var query = [];
-if (val('qp-esub')) {
-query.push('subject=' + encodeURIComponent(val('qp-esub')));
+if (v('esub')) {
+query.push('subject=' + encodeURIComponent(v('esub')));
 }
-if (val('qp-ebody')) {
-query.push('body=' + encodeURIComponent(val('qp-ebody')));
+if (v('ebody')) {
+query.push('body=' + encodeURIComponent(v('ebody')));
 }
 return 'mailto:' + mail + (query.length ? '?' + query.join('&') : '');
 }
 if (type === 'wa') {
-var num = waNumber(val('qp-wanum'));
+var num = waNumber(v('wanum'));
 if (!num) {
 return '';
 }
-var msg = val('qp-wamsg');
+var msg = v('wamsg');
 return 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : '');
 }
 return '';
@@ -659,7 +666,7 @@ if (type === 'group') {
 var items = [];
 var tooLong = false;
 for (var i = 1; i <= 4; i++) {
-var t = val('qp-g' + i);
+var t = buildPayload($('qp-gt' + i).value, 'qp-g' + i + '-');
 if (t) {
 var gm = G.qr && G.qr.matrix ? G.qr.matrix(t) : null;
 if (!gm) {
@@ -984,6 +991,71 @@ btn.innerHTML = mode === 'paste' ? ICON_PASTE : ICON_X;
 var label = G.t(mode === 'paste' ? 'qrp.paste' : 'qrp.clear');
 btn.setAttribute('aria-label', label);
 btn.title = label;
+}
+var GROUP_TYPES = ['text', 'url', 'phone', 'sms', 'wa', 'msn', 'email', 'wifi', 'contact'];
+function buildGroupSlots() {
+var box = $('qp-groupbox');
+for (var i = 1; i <= 4; i++) {
+var slot = document.createElement('div');
+slot.className = 'qp-gitem';
+var title = document.createElement('span');
+title.className = 'qp-label';
+title.setAttribute('data-i18n', 'qrp.g.' + i);
+title.textContent = 'QR ' + i;
+slot.appendChild(title);
+var pick = document.createElement('label');
+pick.className = 'qp-field';
+var select = document.createElement('select');
+select.id = 'qp-gt' + i;
+select.setAttribute('data-i18n-label', 'qrp.g.type');
+for (var k = 0; k < GROUP_TYPES.length; k++) {
+var option = document.createElement('option');
+option.value = GROUP_TYPES[k];
+option.setAttribute('data-i18n', 'qrp.t.' + GROUP_TYPES[k]);
+option.textContent = GROUP_TYPES[k];
+select.appendChild(option);
+}
+pick.appendChild(select);
+slot.appendChild(pick);
+for (var m = 0; m < GROUP_TYPES.length; m++) {
+var source = document.querySelector('.qp-fields[data-type="' + GROUP_TYPES[m] + '"]');
+var part = source.cloneNode(true);
+part.removeAttribute('data-type');
+part.removeAttribute('hidden');
+part.className = 'qp-gf';
+part.setAttribute('data-gtype', GROUP_TYPES[m]);
+part.hidden = GROUP_TYPES[m] !== 'text';
+var withId = part.querySelectorAll('[id], [for]');
+for (var n = 0; n < withId.length; n++) {
+['id', 'for'].forEach(function (attr) {
+var old = withId[n].getAttribute(attr);
+if (old) {
+withId[n].setAttribute(attr, old.replace(/^qp-/, 'qp-g' + i + '-'));
+}
+});
+}
+slot.appendChild(part);
+}
+var name = document.createElement('input');
+name.id = 'qp-n' + i;
+name.type = 'text';
+name.maxLength = 24;
+name.autocomplete = 'off';
+name.setAttribute('data-ph', 'qrp.ph.gname');
+slot.appendChild(name);
+(function (slotNode, selectNode) {
+selectNode.addEventListener('change', function () {
+var parts = slotNode.querySelectorAll('.qp-gf');
+for (var p = 0; p < parts.length; p++) {
+parts[p].hidden = parts[p].getAttribute('data-gtype') !== selectNode.value;
+}
+});
+})(slot, select);
+box.appendChild(slot);
+}
+if (G.applyLang) {
+G.applyLang();
+}
 }
 function addTools() {
 var nodes = document.querySelectorAll('#qp-form input[type="text"], #qp-form input[type="tel"], #qp-form input[type="email"], #qp-form input[type="url"], #qp-form textarea, #qp-ftext');
@@ -1625,6 +1697,7 @@ $('qp-scan-status').textContent = G.t(statusKey);
 if (G.qrDesign) {
 G.qrDesign.onChange(update);
 }
+buildGroupSlots();
 addTools();
 applyPlaceholders();
 setType('text');

@@ -5,7 +5,7 @@ var OUTER = [[0, 0, 0, 0], [1, 1, 1, 1], [.45, .45, .45, .45], [1, 0, 1, 0], [0,
 var OUTER_COUNT = 8;
 var INNER_COUNT = 12;
 var SHAPE_COUNT = 8;
-var FRAME_COUNT = 11;
+var FRAME_COUNT = 19;
 var FRAME_META = {
 1: { cText: '#000000' },
 2: { cText: '#ffffff' },
@@ -17,7 +17,15 @@ var FRAME_META = {
 8: { cText: '#ffffff' },
 9: { cText: '#000000' },
 10: { cText: '#000000', noText: true },
-11: { cText: '#3a2622', cFrame: '#ea6b5a', noText: true }
+11: { cText: '#3a2622', cFrame: '#ea6b5a', noText: true },
+12: { cText: '#5b2a3a', cFrame: '#f9a8c0' },
+13: { cText: '#2d2347', cFrame: '#c4b5fd' },
+14: { cText: '#ffffff', cFrame: '#ec4899' },
+15: { cText: '#333333', cFrame: '#fbbf24' },
+16: { cText: '#ffffff', cFrame: '#7c3aed' },
+17: { cText: '#ffffff', cFrame: '#111111' },
+18: { cText: '#ffffff', cFrame: '#ea580c' },
+19: { cText: '#ffffff', cFrame: '#3b82f6' }
 };
 function metaFor(n) {
 return FRAME_META[n] || { cText: '#000000' };
@@ -419,6 +427,12 @@ o += '<ellipse cx="' + n2(x + 6) + '" cy="' + n2(y + 15) + '" rx="8" ry="19" tra
 }
 return o + '</g>';
 }
+function heartMark(cx, cy, s, fill, op) {
+return '<path transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')" d="M0 24C-34 4-44 -16-30 -28C-18 -38 -4 -32 0 -20C4 -32 18 -38 30 -28C44 -16 34 4 0 24Z" fill="' + fill + '" fill-opacity="' + op + '"/>';
+}
+function starMark(cx, cy, s, fill, op) {
+return '<path transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')" d="M0 -30Q5 -5 30 0Q5 5 0 30Q-5 5 -30 0Q-5 -5 0 -30Z" fill="' + fill + '" fill-opacity="' + op + '"/>';
+}
 function extraFrame(m, d, useLogo) {
 var f = d.frame;
 var ft = d.ftext;
@@ -540,7 +554,7 @@ dots += circle(px, py, kk * .46);
 }
 p += '<path fill="' + cf + '" d="' + dots + '"/>';
 p += qrGroup(m, d, gx, gy, S, useLogo, 2);
-} else {
+} else if (f === 11) {
 W = 1000;
 H = 1000;
 var stem = '#3a2622';
@@ -553,6 +567,118 @@ p += branch(100, 120, 260, -8, d, stem) + branch(620, 90, 250, -12, d, stem);
 p += tulip(870, 70, 1, 12, d, stem) + tulip(110, 250, .8, -14, d, stem) + tulip(880, 650, 1.35, 8, d, stem) + tulip(130, 930, .9, 70, d, stem);
 p += daisy(90, 470, 46, d, stem) + daisy(500, 80, 40, d, stem) + daisy(900, 400, 44, d, stem) + daisy(330, 905, 52, d, stem) + daisy(770, 915, 42, d, stem);
 p += branch(70, 700, 220, -70, d, stem) + branch(900, 520, 200, -105, d, stem) + branch(470, 860, 200, -8, d, stem);
+} else if (f === 12) {
+W = 700;
+H = 900;
+p += '<rect width="700" height="900" fill="' + d.cFbg + '"/>';
+p += '<path d="M96 236L116 70L300 168Z" fill="' + cf + '" stroke="' + cf + '" stroke-width="26" stroke-linejoin="round"/>';
+p += '<path d="M604 236L584 70L400 168Z" fill="' + cf + '" stroke="' + cf + '" stroke-width="26" stroke-linejoin="round"/>';
+p += '<rect x="70" y="150" width="560" height="700" rx="72" fill="' + cf + '"/>';
+p += '<path d="M142 196L150 116L240 164Z" fill="#ffffff" fill-opacity=".6"/><path d="M558 196L550 116L460 164Z" fill="#ffffff" fill-opacity=".6"/>';
+p += '<rect x="104" y="214" width="492" height="492" rx="28" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 110, 220, 480, useLogo, 2);
+p += '<path d="M322 738Q336 760 350 740Q364 760 378 738" fill="none" stroke="' + d.cText + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+p += label(ft, 350, 822, 50, d.cText, 400);
+p += '<path d="M70 750L12 736M70 786L12 794M630 750L688 736M630 786L688 794" fill="none" stroke="' + cf + '" stroke-width="10" stroke-linecap="round"/>';
+} else if (f === 13) {
+W = 700;
+H = 900;
+p += '<rect width="700" height="900" fill="' + d.cFbg + '"/>';
+p += '<ellipse cx="245" cy="120" rx="58" ry="132" transform="rotate(-8 245 120)" fill="' + cf + '"/><ellipse cx="455" cy="120" rx="58" ry="132" transform="rotate(8 455 120)" fill="' + cf + '"/>';
+p += '<ellipse cx="245" cy="112" rx="28" ry="90" transform="rotate(-8 245 112)" fill="#ffffff" fill-opacity=".6"/><ellipse cx="455" cy="112" rx="28" ry="90" transform="rotate(8 455 112)" fill="#ffffff" fill-opacity=".6"/>';
+p += '<rect x="70" y="200" width="560" height="670" rx="64" fill="' + cf + '"/>';
+p += '<rect x="104" y="240" width="492" height="492" rx="28" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 110, 246, 480, useLogo, 2);
+p += '<circle cx="132" cy="796" r="20" fill="#ffffff" fill-opacity=".45"/><circle cx="568" cy="796" r="20" fill="#ffffff" fill-opacity=".45"/>';
+p += label(ft, 350, 812, 52, d.cText, 380);
+} else if (f === 14) {
+W = 720;
+H = 860;
+p += '<rect width="720" height="860" fill="' + d.cFbg + '"/>';
+var scal = '';
+var sx;
+var sy;
+for (sx = 0; sx < 14; sx++) {
+scal += circle(60 + (sx + .5) * 600 / 14, 60, 21.4) + circle(60 + (sx + .5) * 600 / 14, 800, 21.4);
+}
+for (sy = 0; sy < 17; sy++) {
+scal += circle(60, 60 + (sy + .5) * 740 / 17, 21.8) + circle(660, 60 + (sy + .5) * 740 / 17, 21.8);
+}
+p += '<path fill="' + cf + '" d="' + scal + '"/><rect x="60" y="60" width="600" height="740" fill="' + cf + '"/>';
+p += '<rect x="86" y="86" width="548" height="688" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="4" stroke-dasharray="10 12"/>';
+p += '<rect x="110" y="110" width="500" height="500" rx="20" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 116, 116, 488, useLogo, 2);
+p += label(ft, 360, 722, 54, d.cText, 440);
+} else if (f === 15) {
+W = 700;
+H = 860;
+p += '<rect width="700" height="860" fill="' + d.cFbg + '"/>';
+p += '<rect x="80" y="90" width="540" height="720" rx="14" fill="#ffffff" stroke="#cfcfcf" stroke-width="8"/>';
+p += '<rect x="116" y="126" width="468" height="468" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 120, 130, 460, useLogo, 2);
+p += label(ft, 350, 702, 56, d.cText, 440);
+p += heartMark(350, 748, .8, cf, 1);
+p += '<rect x="246" y="50" width="208" height="76" fill="' + cf + '" fill-opacity=".85" transform="rotate(-4 350 88)"/>';
+} else if (f === 16) {
+W = 720;
+H = 880;
+p += '<rect width="720" height="880" fill="' + d.cFbg + '"/>';
+p += '<rect x="40" y="40" width="640" height="800" rx="100" fill="#ffffff" stroke="' + cf + '" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>';
+p += '<rect x="88" y="88" width="544" height="704" rx="64" fill="' + cf + '"/>';
+p += '<rect x="122" y="122" width="476" height="476" rx="26" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 128, 128, 464, useLogo, 2);
+p += label(ft, 360, 714, 54, d.cText, 300);
+p += heartMark(156, 696, .8, '#ffffff', .85) + heartMark(564, 696, .8, '#ffffff', .85);
+p += starMark(662, 78, .9, cf, 1) + starMark(60, 804, .7, cf, 1);
+} else if (f === 17) {
+W = 700;
+H = 900;
+p += '<rect width="700" height="900" fill="' + d.cFbg + '"/>';
+p += '<path d="M236 256C236 90 464 90 464 256" fill="none" stroke="' + cf + '" stroke-width="22" stroke-linecap="round"/>';
+p += '<path d="M110 230H590L624 840Q625 860 604 860H96Q75 860 76 840Z" fill="' + cf + '"/>';
+p += '<rect x="110" y="230" width="480" height="22" fill="#000000" fill-opacity=".16"/>';
+p += '<circle cx="236" cy="258" r="11" fill="' + d.cFbg + '"/><circle cx="464" cy="258" r="11" fill="' + d.cFbg + '"/>';
+p += '<rect x="140" y="286" width="420" height="420" rx="16" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 144, 290, 412, useLogo, 2);
+p += label(ft, 350, 796, 54, d.cText, 380);
+} else if (f === 18) {
+W = 640;
+H = 880;
+p += '<rect width="640" height="880" fill="' + d.cFbg + '"/>';
+p += '<path d="M70 60H570Q590 60 590 80V500A34 34 0 0 0 590 568V800Q590 820 570 820H70Q50 820 50 800V568A34 34 0 0 0 50 500V80Q50 60 70 60Z" fill="' + cf + '"/>';
+p += '<path d="M86 534H554" fill="none" stroke="' + d.cFbg + '" stroke-width="5" stroke-dasharray="14 12"/>';
+p += '<rect x="120" y="84" width="400" height="400" rx="14" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 124, 88, 392, useLogo, 2);
+p += label(ft, 320, 698, 56, d.cText, 440);
+p += starMark(96, 604, .5, '#ffffff', .8) + starMark(544, 604, .5, '#ffffff', .8) + starMark(96, 770, .5, '#ffffff', .8) + starMark(544, 770, .5, '#ffffff', .8);
+} else if (f === 19) {
+W = 700;
+H = 940;
+p += '<rect width="700" height="940" fill="' + d.cFbg + '"/>';
+var rb = ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa'];
+for (i = 0; i < rb.length; i++) {
+var rr = 250 - i * 22;
+p += '<path d="M' + (350 - rr) + ' 310A' + rr + ' ' + rr + ' 0 0 1 ' + (350 + rr) + ' 310" fill="none" stroke="' + rb[i] + '" stroke-width="22"/>';
+}
+var cl = [[96, 316], [604, 316]];
+var ci;
+for (ci = 0; ci < 2; ci++) {
+var cx0 = cl[ci][0];
+var cy0 = cl[ci][1];
+var parts = [[cx0 - 44, cy0, 34], [cx0 + 4, cy0 - 20, 44], [cx0 + 52, cy0, 34]];
+var pi;
+for (pi = 0; pi < parts.length; pi++) {
+p += '<circle cx="' + parts[pi][0] + '" cy="' + parts[pi][1] + '" r="' + parts[pi][2] + '" fill="#ffffff" stroke="' + cf + '" stroke-width="8"/>';
+}
+for (pi = 0; pi < parts.length; pi++) {
+p += '<circle cx="' + parts[pi][0] + '" cy="' + parts[pi][1] + '" r="' + (parts[pi][2] - 4) + '" fill="#ffffff"/>';
+}
+}
+p += starMark(86, 104, .8, cf, .7) + starMark(620, 140, .6, cf, .7);
+p += '<rect x="70" y="300" width="560" height="620" rx="48" fill="' + cf + '"/>';
+p += '<rect x="130" y="336" width="440" height="440" rx="22" fill="' + d.bg + '"/>';
+p += qrGroup(m, d, 134, 340, 432, useLogo, 2);
+p += label(ft, 350, 858, 52, d.cText, 400);
 }
 return { W: W, H: H, p: p };
 }
